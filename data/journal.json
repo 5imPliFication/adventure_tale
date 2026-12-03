@@ -1,0 +1,42 @@
+[
+	{
+		"id": "bounty",
+		"title": "Bounty: Grin the Bandit",
+		"text": "Millbrook pays 40 gold for the bandit leader called Grin. His hideout is somewhere in the hills.",
+		"flag": "bounty_accepted",
+		"done_flag": "bounty_done"
+	},
+	{
+		"id": "crypt",
+		"title": "The Hill Crypt",
+		"text": "A shepherd spoke of a crypt in the hills where the lights move at night.",
+		"flag": "heard_crypt_rumor"
+	},
+	{
+		"id": "allknower",
+		"title": "The All-Knower",
+		"text": "Beneath the hidden stair waits a being of a thousand eyes. You passed his test; seven insights buy one gift.",
+		"flag": "allknower_passed"
+	},
+	{
+		"id": "mine",
+		"title": "The Collapsed Mine",
+		"text": "Miners vanished in the old Deepvein mine. Something woke down there.",
+		"flag": "mine_quest",
+		"done_flag": "mine_done"
+	},
+	{
+		"id": "temple",
+		"title": "The Flooded Temple",
+		"text": "A temple of the sea god has risen from the marsh, and its drowned priests walk again. Lightning will serve you well against them.",
+		"flag": "temple_quest",
+		"done_flag": "temple_done"
+	},
+	{
+		"id": "citadel",
+		"title": "The Ashen Citadel",
+		"text": "Smoke rises from the old citadel. Something with wings and fire has made it a nest.",
+		"flag": "citadel_quest",
+		"done_flag": "citadel_done"
+	}
+]

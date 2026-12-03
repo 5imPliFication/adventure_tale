@@ -1,0 +1,743 @@
+[
+	{
+		"id": "mine_rumor",
+		"title": "Missing Miners",
+		"text": "A tearful woman stops you on the road. \"My husband went down the Deepvein mine with five others. None came back. Please!\"",
+		"location": "mine",
+		"levels": [
+			2,
+			6
+		],
+		"once": true,
+		"choices": [
+			{
+				"label": "Promise to look into it",
+				"outcome": {
+					"text": "She presses a crude map into your hand.",
+					"effects": {
+						"set_flags": [
+							"mine_quest"
+						]
+					},
+					"next": "mine_entrance"
+				}
+			},
+			{
+				"label": "Say you're sorry and move on",
+				"outcome": {
+					"text": "Her sobs follow you down the road."
+				}
+			}
+		]
+	},
+	{
+		"id": "mine_entrance",
+		"title": "The Deepvein Mine",
+		"text": "The mine mouth yawns in the hillside. Rails run into the dark, and the air smells of wet stone and something worse.",
+		"location": "mine",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Light a torch and go in",
+				"outcome": {
+					"text": "Your torchlight throws long shadows down the tunnel.",
+					"next": "mine_tunnels"
+				}
+			},
+			{
+				"label": "Come back later",
+				"outcome": {
+					"text": "The dark can wait. It isn't going anywhere."
+				}
+			}
+		]
+	},
+	{
+		"id": "mine_tunnels",
+		"title": "Glittering Tunnels",
+		"text": "The tunnels branch. Rich veins of ore glitter in the walls, and far ahead, something skitters.",
+		"location": "mine",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Mine some ore while it's quiet",
+				"check": {
+					"stat": "STR",
+					"dc": 21
+				},
+				"success": {
+					"text": "You chip out a good haul.",
+					"effects": {
+						"add_items": [
+							"copper_ore",
+							"silver_ore",
+							"silver_ore"
+						]
+					},
+					"next": "mine_crawlers"
+				},
+				"failure": {
+					"text": "The noise carries. Something is coming.",
+					"effects": {
+						"add_items": [
+							"copper_ore"
+						]
+					},
+					"next": "mine_crawlers"
+				}
+			},
+			{
+				"label": "Scout ahead quietly",
+				"check": {
+					"stat": "DEX",
+					"dc": 22
+				},
+				"success": {
+					"text": "You spot the nest first and pick your ground.",
+					"effects": {
+						"xp": 20
+					},
+					"next": "mine_crawlers"
+				},
+				"failure": {
+					"text": "You stumble into the nest.",
+					"effects": {
+						"hp": "-1d6*10"
+					},
+					"next": "mine_crawlers"
+				}
+			}
+		]
+	},
+	{
+		"id": "mine_crawlers",
+		"title": "The Nest",
+		"text": "Pale crawlers boil out of a side passage, clicking their mandibles.",
+		"location": "mine",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Fight",
+				"outcome": {
+					"text": "You set your feet.",
+					"combat": {
+						"enemies": [
+							"mine_crawler",
+							"mine_crawler"
+						],
+						"victory": {
+							"text": "The last crawler curls up and dies. Beyond the nest, something glints.",
+							"next": "mine_chest"
+						},
+						"flee": {
+							"text": "You run for daylight."
+						}
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "mine_chest",
+		"title": "The Foreman's Strongbox",
+		"text": "An iron strongbox sits in a side chamber, next to a rope that runs up into the dark. Bells hang from it.",
+		"location": "mine",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Pick the lock carefully",
+				"requires": {
+					"items": "lockpicks"
+				},
+				"check": {
+					"stat": "DEX",
+					"dc": 23
+				},
+				"success": {
+					"text": "Click. Gold and a vial, and not a single bell rings.",
+					"effects": {
+						"gold": "3d10",
+						"add_items": [
+							"healing_potion"
+						],
+						"xp": 25
+					},
+					"next": "mine_alarm_quiet"
+				},
+				"failure": {
+					"text": "Your elbow catches the rope. Bells clang through the tunnels!",
+					"effects": {
+						"gold": "2d10"
+					},
+					"next": "mine_alarm"
+				}
+			},
+			{
+				"label": "Smash it open",
+				"outcome": {
+					"text": "Gold spills out, and the bells go mad.",
+					"effects": {
+						"gold": "3d10"
+					},
+					"next": "mine_alarm"
+				}
+			}
+		]
+	},
+	{
+		"id": "mine_alarm",
+		"title": "The Alarm",
+		"text": "Torches flare in the tunnels. Goblins pour in, led by a foreman in a dented helmet. \"THIEF!\"",
+		"location": "mine",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Fight them",
+				"outcome": {
+					"text": "Steel out.",
+					"combat": {
+						"enemies": [
+							"goblin_foreman",
+							"goblin",
+							"goblin"
+						],
+						"victory": {
+							"text": "The goblins scatter. In the deepest chamber, something huge stirs.",
+							"next": "mine_boss"
+						},
+						"flee": {
+							"text": "You run, but the tunnels lead only deeper."
+						},
+						"parley": {
+							"text": "You convince the foreman the strongbox was cursed and you did him a favor. He waves you deeper, grinning.",
+							"next": "mine_boss"
+						},
+						"parley_dc": 26
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "mine_alarm_quiet",
+		"title": "Footsteps",
+		"text": "You slip deeper unseen, until the tunnel opens into a cavern full of bones. The missing miners are here, alive and caged. And so is their jailer.",
+		"location": "mine",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Face it",
+				"outcome": {
+					"text": "It turns toward you.",
+					"next": "mine_boss"
+				}
+			}
+		]
+	},
+	{
+		"id": "mine_boss",
+		"title": "The Cave Troll",
+		"text": "A cave troll squats among the cages, gnawing a pick handle. The miners whimper. It stands, and it keeps standing, up and up.",
+		"location": "mine",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Fight the troll",
+				"outcome": {
+					"text": "It roars.",
+					"combat": {
+						"enemies": [
+							"cave_troll"
+						],
+						"victory": {
+							"text": "The troll crashes down. You break the cages open, and the miners weep with relief.",
+							"effects": {
+								"xp": 80,
+								"gold": 30,
+								"clear_flags": [
+									"mine_quest"
+								],
+								"set_flags": [
+									"mine_done"
+								]
+							},
+							"next": "mine_reward"
+						},
+						"flee": {
+							"text": "You flee. The miners' screams follow you."
+						}
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "mine_reward",
+		"title": "Back to the Light",
+		"text": "The rescued miners lead you to the surface. The woman from the road runs to her husband, then to you.",
+		"location": "mine",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Accept their thanks",
+				"outcome": {
+					"text": "They give you what they can: a gem from the deep veins and a blessing.",
+					"effects": {
+						"add_items": [
+							"gemstone",
+							"amulet_of_warding"
+						],
+						"xp": 40
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "temple_rumor",
+		"title": "The Risen Temple",
+		"text": "Fishermen say a temple of the sea god has risen from the marsh overnight, and drowned priests walk its steps. \"Lightning's the only thing they fear,\" one mutters.",
+		"location": "flooded_temple",
+		"levels": [
+			7,
+			12
+		],
+		"once": true,
+		"choices": [
+			{
+				"label": "Ask for directions",
+				"outcome": {
+					"text": "They point you to the marsh road.",
+					"effects": {
+						"set_flags": [
+							"temple_quest"
+						]
+					}
+				}
+			},
+			{
+				"label": "Not your business",
+				"outcome": {
+					"text": "You leave the fishermen to their fears."
+				}
+			}
+		]
+	},
+	{
+		"id": "flooded_temple",
+		"title": "The Flooded Temple",
+		"text": "Green water laps at marble steps. Inside, the halls are waist-deep and very cold.",
+		"location": "flooded_temple",
+		"requires": {
+			"flags": "temple_quest",
+			"no_flags": "temple_done"
+		},
+		"levels": [
+			7,
+			14
+		],
+		"weight": 14,
+		"choices": [
+			{
+				"label": "Wade in",
+				"outcome": {
+					"text": "The water is freezing.",
+					"next": "temple_halls"
+				}
+			},
+			{
+				"label": "Not yet",
+				"outcome": {
+					"text": "You'll come back better prepared."
+				}
+			}
+		]
+	},
+	{
+		"id": "temple_halls",
+		"title": "Drowned Halls",
+		"text": "Shapes rise from the water: cultists with sea-green eyes, chanting.",
+		"location": "flooded_temple",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Fight",
+				"outcome": {
+					"text": "They raise coral knives.",
+					"combat": {
+						"enemies": [
+							"drowned_cultist",
+							"drowned_cultist"
+						],
+						"victory": {
+							"text": "The cultists sink back into the water. A stair leads down to a sealed shrine.",
+							"next": "temple_shrine"
+						},
+						"flee": {
+							"text": "You splash back to the entrance."
+						}
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "temple_shrine",
+		"title": "The Tide Shrine",
+		"text": "A sealed door bears four sea-glass dials and a riddle: 'I rise without legs and fall without falling.'",
+		"location": "flooded_temple",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Solve the riddle (the tide)",
+				"check": {
+					"stat": "INT",
+					"dc": 28
+				},
+				"success": {
+					"text": "The dials turn. The door grinds open.",
+					"effects": {
+						"xp": 40
+					},
+					"next": "temple_deeps"
+				},
+				"failure": {
+					"text": "Wrong. The floor floods to your neck before the door opens anyway.",
+					"effects": {
+						"hp": "-2d6*10"
+					},
+					"next": "temple_deeps"
+				}
+			},
+			{
+				"label": "Pray to the sea god for passage",
+				"check": {
+					"stat": "FAI",
+					"dc": 27
+				},
+				"success": {
+					"text": "The door opens for the faithful.",
+					"effects": {
+						"xp": 40,
+						"mana": 20
+					},
+					"next": "temple_deeps"
+				},
+				"failure": {
+					"text": "The god is not listening. You force the door, bruised.",
+					"effects": {
+						"hp": "-1d6*10"
+					},
+					"next": "temple_deeps"
+				}
+			}
+		]
+	},
+	{
+		"id": "temple_deeps",
+		"title": "The Deeps",
+		"text": "A black pool fills the inner sanctum. Something long circles beneath the surface.",
+		"location": "flooded_temple",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Fight the eel",
+				"outcome": {
+					"text": "It strikes!",
+					"combat": {
+						"enemies": [
+							"deep_eel"
+						],
+						"victory": {
+							"text": "The eel floats belly-up. Beyond the pool, the Priestess waits.",
+							"next": "temple_priestess"
+						},
+						"flee": {
+							"text": "You scramble out of the water."
+						}
+					}
+				}
+			},
+			{
+				"label": "Cross on the broken pillars",
+				"check": {
+					"stat": "DEX",
+					"dc": 29
+				},
+				"success": {
+					"text": "You leap pillar to pillar and the eel never sees you.",
+					"effects": {
+						"xp": 50
+					},
+					"next": "temple_priestess"
+				},
+				"failure": {
+					"text": "Splash. Teeth.",
+					"effects": {
+						"hp": "-2d6*10"
+					},
+					"combat": {
+						"enemies": [
+							"deep_eel"
+						],
+						"victory": {
+							"text": "The eel floats belly-up. Beyond the pool, the Priestess waits.",
+							"next": "temple_priestess"
+						},
+						"flee": {
+							"text": "You scramble out of the water."
+						}
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "temple_priestess",
+		"title": "The Tide Priestess",
+		"text": "On a throne of coral sits a woman robed in kelp and pearl. \"The sea takes all, little {class}. Even you.\"",
+		"location": "flooded_temple",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Fight her",
+				"outcome": {
+					"text": "Water rises around her like a living thing.",
+					"combat": {
+						"enemies": [
+							"tide_priestess",
+							"drowned_cultist"
+						],
+						"victory": {
+							"text": "The Priestess dissolves into seawater. Her spear clatters to the floor, crackling with lightning.",
+							"effects": {
+								"xp": 120,
+								"clear_flags": [
+									"temple_quest"
+								],
+								"set_flags": [
+									"temple_done"
+								]
+							}
+						},
+						"flee": {
+							"text": "You flee as the halls flood behind you."
+						}
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "citadel_signal",
+		"title": "Smoke on the Horizon",
+		"text": "A pillar of black smoke rises from the old citadel. Refugees on the road whisper of wings, and fire.",
+		"location": "ashen_lands",
+		"levels": [
+			13,
+			20
+		],
+		"once": true,
+		"choices": [
+			{
+				"label": "Head for the citadel",
+				"outcome": {
+					"text": "You turn toward the smoke.",
+					"effects": {
+						"set_flags": [
+							"citadel_quest"
+						]
+					},
+					"next": "citadel_gate"
+				}
+			},
+			{
+				"label": "Help the refugees instead",
+				"outcome": {
+					"text": "You share food and point them to Millbrook.",
+					"effects": {
+						"xp": 40,
+						"set_flags": [
+							"citadel_quest"
+						]
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "citadel_return",
+		"title": "The Ashen Citadel",
+		"text": "The citadel smolders on its hill. The gates hang open, and ash falls like snow.",
+		"location": "ashen_lands",
+		"requires": {
+			"flags": "citadel_quest",
+			"no_flags": "citadel_done"
+		},
+		"levels": [
+			13,
+			20
+		],
+		"weight": 12,
+		"choices": [
+			{
+				"label": "Go in",
+				"outcome": {
+					"text": "Heat rolls out to meet you.",
+					"next": "citadel_gate"
+				}
+			},
+			{
+				"label": "Not yet",
+				"outcome": {
+					"text": "You need to be ready for what's inside."
+				}
+			}
+		]
+	},
+	{
+		"id": "citadel_gate",
+		"title": "The Burning Gate",
+		"text": "Two knights of ash and ember guard the gate, eyes like coals.",
+		"location": "ashen_lands",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Fight through",
+				"outcome": {
+					"text": "They raise smoldering blades.",
+					"combat": {
+						"enemies": [
+							"ash_knight",
+							"cinder_imp"
+						],
+						"victory": {
+							"text": "The gate is yours. The courtyard beyond is a sea of embers.",
+							"next": "citadel_halls"
+						},
+						"flee": {
+							"text": "You retreat down the hill."
+						}
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "citadel_halls",
+		"title": "Halls of Cinder",
+		"text": "The floor is cracked, with lava glowing beneath. A collapsed armory lies to one side.",
+		"location": "ashen_lands",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Search the armory",
+				"check": {
+					"stat": "WIS",
+					"dc": 30
+				},
+				"success": {
+					"text": "Beneath the rubble: a frost-rimed sword, untouched by the heat.",
+					"effects": {
+						"add_items": [
+							"frost_brand"
+						],
+						"xp": 60
+					},
+					"next": "citadel_rest"
+				},
+				"failure": {
+					"text": "A beam collapses on you. You find only scorched scraps.",
+					"effects": {
+						"hp": "-3d6*10"
+					},
+					"next": "citadel_rest"
+				}
+			},
+			{
+				"label": "Run across the cracked floor",
+				"check": {
+					"stat": "DEX",
+					"dc": 30
+				},
+				"success": {
+					"text": "You dance over the cracks.",
+					"effects": {
+						"xp": 60
+					},
+					"next": "citadel_rest"
+				},
+				"failure": {
+					"text": "The floor gives way and lava licks your boots.",
+					"effects": {
+						"hp": "-3d6*10"
+					},
+					"next": "citadel_rest"
+				}
+			}
+		]
+	},
+	{
+		"id": "citadel_rest",
+		"title": "The Cool Cistern",
+		"text": "Below the keep, a cistern of cold water has survived the fire. Above you, something enormous shifts on a bed of gold.",
+		"location": "ashen_lands",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Drink, rest, and bind your wounds",
+				"outcome": {
+					"text": "The cold water clears your head. You're as ready as you'll ever be.",
+					"effects": {
+						"hp": "6d10*10+200",
+						"mana": 40
+					},
+					"next": "citadel_roost"
+				}
+			},
+			{
+				"label": "Climb straight up",
+				"outcome": {
+					"text": "No time to waste.",
+					"next": "citadel_roost"
+				}
+			}
+		]
+	},
+	{
+		"id": "citadel_roost",
+		"title": "The Drake's Roost",
+		"text": "At the top of the keep, on a hoard of melted gold, the Cinder Drake lifts its head. Its eyes are furnaces.",
+		"location": "ashen_lands",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Slay the drake",
+				"outcome": {
+					"text": "It rears back and inhales.",
+					"combat": {
+						"enemies": [
+							"cinder_drake"
+						],
+						"victory": {
+							"text": "The Cinder Drake falls with a sound like a collapsing forge. The citadel goes quiet.",
+							"effects": {
+								"xp": 300,
+								"gold": 100,
+								"clear_flags": [
+									"citadel_quest"
+								],
+								"set_flags": [
+									"citadel_done"
+								]
+							}
+						},
+						"flee": {
+							"text": "You flee the burning keep."
+						}
+					}
+				}
+			}
+		]
+	}
+]

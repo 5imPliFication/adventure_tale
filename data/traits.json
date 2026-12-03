@@ -1,0 +1,129 @@
+[
+	{
+		"id": "battle_hardened",
+		"name": "Battle-Hardened",
+		"description": "You have taken worse hits than this.",
+		"check_bonus": {
+			"END": 1
+		}
+	},
+	{
+		"id": "light_fingers",
+		"name": "Light Fingers",
+		"description": "Things find their way into your pockets.",
+		"check_bonus": {
+			"DEX": 1
+		}
+	},
+	{
+		"id": "arcane_mind",
+		"name": "Arcane Mind",
+		"description": "Patterns jump out at you.",
+		"check_bonus": {
+			"INT": 1
+		}
+	},
+	{
+		"id": "faithful",
+		"name": "Faithful",
+		"description": "Your prayers are sometimes answered.",
+		"check_bonus": {
+			"FAI": 1
+		}
+	},
+	{
+		"id": "blessed",
+		"name": "Blessed",
+		"description": "A shrine's favor rests on you. Advantage on Faith checks.",
+		"advantage": [
+			"FAI"
+		]
+	},
+	{
+		"id": "injured_leg",
+		"name": "Injured Leg",
+		"description": "Every step hurts.",
+		"disadvantage": [
+			"DEX"
+		]
+	},
+	{
+		"id": "giants_blood",
+		"name": "Giant's Blood",
+		"description": "Your muscles swell with ancient strength. ATK +10, STR checks +2.",
+		"legendary": true,
+		"atk": 10,
+		"check_bonus": {
+			"STR": 2
+		}
+	},
+	{
+		"id": "iron_skin",
+		"name": "Iron Skin",
+		"description": "Blades skid off you like rain off stone. DEF +12.",
+		"legendary": true,
+		"def": 12
+	},
+	{
+		"id": "arcane_conduit",
+		"name": "Arcane Conduit",
+		"description": "Magic flows through you unbidden. Magic +12, max mana +20.",
+		"legendary": true,
+		"magic": 12,
+		"max_mana": 20
+	},
+	{
+		"id": "titans_vigor",
+		"name": "Titan's Vigor",
+		"description": "Your heart beats like a war drum. Max HP +80.",
+		"legendary": true,
+		"max_hp": 80
+	},
+	{
+		"id": "fate_touched",
+		"name": "Fate-Touched",
+		"description": "Luck bends toward you. Combat dice roll 1 higher (a 19 becomes a perfect 20).",
+		"legendary": true,
+		"roll_bonus": 1
+	},
+	{
+		"id": "silver_tongue",
+		"name": "Silver Tongue",
+		"description": "Words come to you like old friends. Advantage and +2 on CHA checks.",
+		"legendary": true,
+		"advantage": [
+			"CHA"
+		],
+		"check_bonus": {
+			"CHA": 2
+		}
+	},
+	{
+		"id": "hawk_eye",
+		"name": "Hawk Eye",
+		"description": "Nothing escapes your notice. ATK +6, advantage on DEX checks.",
+		"legendary": true,
+		"atk": 6,
+		"advantage": [
+			"DEX"
+		]
+	},
+	{
+		"id": "saints_grace",
+		"name": "Saint's Grace",
+		"description": "A quiet light follows you. Magic +8, advantage on FAI checks.",
+		"legendary": true,
+		"magic": 8,
+		"advantage": [
+			"FAI"
+		]
+	},
+	{
+		"id": "unbreakable",
+		"name": "Unbreakable",
+		"description": "You simply refuse to fall. DEF +6, max HP +40.",
+		"legendary": true,
+		"def": 6,
+		"max_hp": 40
+	}
+]

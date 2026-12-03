@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://ui/start_panel.tscn" id="2_start"]
+[ext_resource type="PackedScene" path="res://ui/stats_panel.tscn" id="3_stats"]
+[ext_resource type="PackedScene" path="res://ui/event_panel.tscn" id="4_event"]
+[ext_resource type="PackedScene" path="res://ui/end_panel.tscn" id="5_end"]
+[ext_resource type="PackedScene" path="res://ui/help_panel.tscn" id="6_help"]
+[ext_resource type="PackedScene" path="res://ui/settings_panel.tscn" id="7_settings"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.1, 0.12, 1)
+
+[node name="StartPanel" parent="." instance=ExtResource("2_start")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="RunView" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 44
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="HBox" type="HBoxContainer" parent="RunView"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="StatsPanel" parent="RunView/HBox" instance=ExtResource("3_stats")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EventScroll" type="ScrollContainer" parent="RunView/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+
+[node name="EventPanel" parent="RunView/HBox/EventScroll" instance=ExtResource("4_event")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EndPanel" parent="." instance=ExtResource("5_end")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="TopButtons" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 6.0
+offset_right = -12.0
+offset_bottom = 36.0
+grow_horizontal = 0
+alignment = 2
+
+[node name="HelpButton" type="Button" parent="TopButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Help (F1)"
+
+[node name="SettingsButton" type="Button" parent="TopButtons"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Settings"
+
+[node name="Dim" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="HelpPanel" parent="." instance=ExtResource("6_help")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="SettingsPanel" parent="." instance=ExtResource("7_settings")]
+unique_name_in_owner = true
+layout_mode = 1

@@ -1,0 +1,92 @@
+[
+	{
+		"id": "human",
+		"name": "Human",
+		"description": "Adaptable and ambitious. +1 to every stat, 2 extra skill points, 5% status resist.",
+		"stats": {
+			"STR": 1,
+			"DEX": 1,
+			"END": 1,
+			"INT": 1,
+			"WIS": 1,
+			"CHA": 1,
+			"FAI": 1,
+			"MND": 1
+		},
+		"bonus_points": 2,
+		"passives": {
+			"status_resist": 0.05
+		}
+	},
+	{
+		"id": "elf",
+		"name": "Elf",
+		"description": "Graceful and keen-eyed. DEX +2, INT +1, END −1. +5% dodge, +3% crit, resists arcane 10%.",
+		"stats": {
+			"DEX": 2,
+			"INT": 1,
+			"END": -1
+		},
+		"passives": {
+			"dodge": 0.05,
+			"crit": 0.03,
+			"resist": {
+				"arcane": 0.1
+			}
+		}
+	},
+	{
+		"id": "dwarf",
+		"name": "Dwarf",
+		"description": "Stout as stone. END +2, STR +1, DEX −1. Resists physical 5% and fire 10%; immune to poison.",
+		"stats": {
+			"END": 2,
+			"STR": 1,
+			"DEX": -1
+		},
+		"passives": {
+			"resist": {
+				"physical": 0.05,
+				"fire": 0.1
+			},
+			"immune": [
+				"poison"
+			]
+		}
+	},
+	{
+		"id": "orc",
+		"name": "Orc",
+		"description": "Fierce and relentless. STR +2, END +1, INT −1, CHA −1. Crits hit 25% harder; 10% chance to cause Bleed.",
+		"stats": {
+			"STR": 2,
+			"END": 1,
+			"INT": -1,
+			"CHA": -1
+		},
+		"passives": {
+			"crit_mult": 0.25,
+			"on_hit": [
+				{
+					"status": "bleed",
+					"level": 1,
+					"chance": 0.1
+				}
+			]
+		}
+	},
+	{
+		"id": "halfling",
+		"name": "Halfling",
+		"description": "Small, quick, and lucky. DEX +2, CHA +1, STR −1. +8% dodge, 10% status resist.",
+		"stats": {
+			"DEX": 2,
+			"CHA": 1,
+			"STR": -1
+		},
+		"passives": {
+			"dodge": 0.08,
+			"status_resist": 0.1
+		}
+	}
+]

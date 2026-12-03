@@ -1,0 +1,823 @@
+[
+	{
+		"id": "orc_warband",
+		"title": "Orc Warband",
+		"text": "War drums. A pair of orc raiders crests the hill, cleavers out.",
+		"location": "highlands",
+		"levels": [
+			6,
+			14
+		],
+		"choices": [
+			{
+				"label": "Fight",
+				"outcome": {
+					"text": "They charge, roaring.",
+					"combat": {
+						"enemies": [
+							"orc_raider",
+							"orc_raider"
+						],
+						"victory": {
+							"text": "The orcs fall. Their packs hold plunder.",
+							"effects": {
+								"gold": "2d10"
+							}
+						},
+						"flee": {
+							"text": "You run for the trees."
+						},
+						"parley": {
+							"text": "You challenge their honor and they leave, laughing, to find a worthier foe.",
+							"effects": {
+								"xp": 30
+							}
+						},
+						"parley_dc": 27
+					}
+				}
+			},
+			{
+				"label": "Hide in the ditch",
+				"check": {
+					"stat": "DEX",
+					"dc": 26
+				},
+				"success": {
+					"text": "They thunder past.",
+					"effects": {
+						"xp": 20
+					}
+				},
+				"failure": {
+					"text": "They spot you.",
+					"combat": {
+						"enemies": [
+							"orc_raider",
+							"orc_raider"
+						],
+						"victory": {
+							"text": "The orcs fall."
+						},
+						"flee": {
+							"text": "You run for the trees."
+						}
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "troll_bridge",
+		"title": "Troll Bridge",
+		"text": "A river troll squats under a stone bridge. \"Toll. Gold. Or snack.\"",
+		"location": "river",
+		"levels": [
+			7,
+			15
+		],
+		"choices": [
+			{
+				"label": "Pay 30 gold",
+				"requires": {
+					"gold": 30
+				},
+				"outcome": {
+					"text": "It bites each coin and lets you pass.",
+					"effects": {
+						"gold": -30
+					}
+				}
+			},
+			{
+				"label": "Riddle it",
+				"check": {
+					"stat": "INT",
+					"dc": 26
+				},
+				"success": {
+					"text": "It's stumped, sulks, and lets you pass.",
+					"effects": {
+						"xp": 40
+					}
+				},
+				"failure": {
+					"text": "\"Wrong! Snack!\"",
+					"combat": {
+						"enemies": [
+							"troll"
+						],
+						"victory": {
+							"text": "The troll topples into the river."
+						},
+						"flee": {
+							"text": "You sprint across the bridge."
+						}
+					}
+				}
+			},
+			{
+				"label": "Fight it",
+				"outcome": {
+					"text": "It lumbers out, grinning.",
+					"combat": {
+						"enemies": [
+							"troll"
+						],
+						"victory": {
+							"text": "The troll topples into the river. Fire would have been faster."
+						},
+						"flee": {
+							"text": "You sprint across the bridge."
+						}
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "ghoul_graveyard",
+		"title": "The Restless Graveyard",
+		"text": "Fog clings to a village graveyard. Things are digging their way out.",
+		"location": "crypt",
+		"levels": [
+			8,
+			16
+		],
+		"choices": [
+			{
+				"label": "Put them back in the ground",
+				"outcome": {
+					"text": "Holy fire would serve well here.",
+					"combat": {
+						"enemies": [
+							"ghoul",
+							"ghoul"
+						],
+						"victory": {
+							"text": "The dead lie still again. The villagers bring you a reward.",
+							"effects": {
+								"gold": "3d10",
+								"xp": 30
+							}
+						},
+						"flee": {
+							"text": "You flee the fog."
+						}
+					}
+				}
+			},
+			{
+				"label": "Consecrate the ground",
+				"check": {
+					"stat": "FAI",
+					"dc": 27
+				},
+				"success": {
+					"text": "Your prayer sinks into the soil. The digging stops.",
+					"effects": {
+						"xp": 60
+					}
+				},
+				"failure": {
+					"text": "The prayer falters. They come for you.",
+					"combat": {
+						"enemies": [
+							"ghoul",
+							"ghoul"
+						],
+						"victory": {
+							"text": "The dead lie still again."
+						},
+						"flee": {
+							"text": "You flee the fog."
+						}
+					}
+				}
+			},
+			{
+				"label": "Leave the village to its dead",
+				"outcome": {
+					"text": "You walk away from the fog."
+				}
+			}
+		]
+	},
+	{
+		"id": "wyvern_nest",
+		"title": "Wyvern Nest",
+		"text": "A wyvern nest sits on a crag, eggs gleaming like gems. The mother is circling.",
+		"location": "highlands",
+		"levels": [
+			9,
+			17
+		],
+		"choices": [
+			{
+				"label": "Steal an egg",
+				"check": {
+					"stat": "DEX",
+					"dc": 29
+				},
+				"success": {
+					"text": "You're gone before she lands. Alchemists will pay a fortune.",
+					"effects": {
+						"gold": "6d10",
+						"xp": 40
+					}
+				},
+				"failure": {
+					"text": "She dives!",
+					"combat": {
+						"enemies": [
+							"wyvern"
+						],
+						"victory": {
+							"text": "The wyvern crashes into the crag."
+						},
+						"flee": {
+							"text": "You scramble down the cliff."
+						}
+					}
+				}
+			},
+			{
+				"label": "Fight the wyvern",
+				"outcome": {
+					"text": "You stand your ground on the crag.",
+					"combat": {
+						"enemies": [
+							"wyvern"
+						],
+						"victory": {
+							"text": "The wyvern falls. Its scales are worth a lot.",
+							"effects": {
+								"gold": "3d10"
+							}
+						},
+						"flee": {
+							"text": "You scramble down the cliff."
+						}
+					}
+				}
+			},
+			{
+				"label": "Leave quietly",
+				"outcome": {
+					"text": "Not worth it."
+				}
+			}
+		]
+	},
+	{
+		"id": "statue_garden",
+		"title": "The Statue Garden",
+		"text": "A ruined garden of marble statues. One of them turns its head to follow you.",
+		"location": "ruins",
+		"levels": [
+			8,
+			16
+		],
+		"choices": [
+			{
+				"label": "Fight it",
+				"outcome": {
+					"text": "Its stone fist rises. Blades will glance off; magic will not.",
+					"combat": {
+						"enemies": [
+							"living_statue"
+						],
+						"victory": {
+							"text": "The statue cracks apart, revealing a gem-studded core."
+						},
+						"flee": {
+							"text": "You run from the garden."
+						}
+					}
+				}
+			},
+			{
+				"label": "Recite the garden's inscription",
+				"check": {
+					"stat": "INT",
+					"dc": 27
+				},
+				"success": {
+					"text": "The statue bows and returns to stillness. A hidden cache opens.",
+					"effects": {
+						"gold": "4d10",
+						"xp": 50
+					}
+				},
+				"failure": {
+					"text": "It doesn't like your accent.",
+					"combat": {
+						"enemies": [
+							"living_statue"
+						],
+						"victory": {
+							"text": "The statue cracks apart."
+						},
+						"flee": {
+							"text": "You run."
+						}
+					}
+				}
+			},
+			{
+				"label": "Back away slowly",
+				"outcome": {
+					"text": "It watches you go."
+				}
+			}
+		]
+	},
+	{
+		"id": "shipwreck",
+		"title": "The Shipwreck",
+		"text": "A wrecked ship on the shore. Sea-green lights move in the hold.",
+		"location": "flooded_temple",
+		"levels": [
+			6,
+			14
+		],
+		"choices": [
+			{
+				"label": "Search the hold",
+				"outcome": {
+					"text": "The drowned rise from the bilge water.",
+					"combat": {
+						"enemies": [
+							"drowned_cultist",
+							"deep_eel"
+						],
+						"victory": {
+							"text": "The hold is yours. Among the wreckage: pearls and a crate of potions.",
+							"effects": {
+								"add_items": [
+									"pearl",
+									"greater_healing_potion"
+								]
+							}
+						},
+						"flee": {
+							"text": "You flee up the beach."
+						}
+					}
+				}
+			},
+			{
+				"label": "Salvage from the deck only",
+				"check": {
+					"stat": "WIS",
+					"dc": 25
+				},
+				"success": {
+					"text": "You find rope, coins, and a ring nobody will miss.",
+					"effects": {
+						"gold": "3d10",
+						"add_items": [
+							"ring_of_storms"
+						]
+					}
+				},
+				"failure": {
+					"text": "The deck gives way and you fall into cold water.",
+					"effects": {
+						"hp": "-2d6*10"
+					}
+				}
+			},
+			{
+				"label": "Leave it to the sea",
+				"outcome": {
+					"text": "The lights flicker as you go."
+				}
+			}
+		]
+	},
+	{
+		"id": "caravan",
+		"title": "A Merchant Caravan",
+		"text": "A caravan of painted wagons has stopped for water. Guards eye you, but the merchants wave you over.",
+		"location": "town",
+		"levels": [
+			5
+		],
+		"choices": [
+			{
+				"label": "Browse the caravan's wares",
+				"outcome": {
+					"text": "Silks, steel, and strange relics.",
+					"shop": "caravan"
+				}
+			},
+			{
+				"label": "Swap road news with the guards",
+				"check": {
+					"stat": "CHA",
+					"dc": 24
+				},
+				"success": {
+					"text": "They share a skin of wine and a tip about safe roads.",
+					"effects": {
+						"xp": 30,
+						"hp": "2d6*10"
+					}
+				},
+				"failure": {
+					"text": "They're not chatty."
+				}
+			},
+			{
+				"label": "Move on",
+				"outcome": {
+					"text": "The caravan rolls away."
+				}
+			}
+		]
+	},
+	{
+		"id": "wandering_sage",
+		"title": "The Wandering Sage",
+		"text": "An old woman sits on a milestone, reading. \"Ah, an adventurer. Answer me one question and I'll teach you something.\"",
+		"location": "highlands",
+		"levels": [
+			5,
+			20
+		],
+		"weight": 6,
+		"choices": [
+			{
+				"label": "Answer her question",
+				"check": {
+					"stat": "INT",
+					"dc": 27
+				},
+				"success": {
+					"text": "She nods, satisfied, and shares a secret that sharpens your mind.",
+					"effects": {
+						"xp": 80,
+						"skill_points": 1
+					}
+				},
+				"failure": {
+					"text": "\"Wrong, but honest.\" She gives you a pat on the head.",
+					"effects": {
+						"xp": 20
+					}
+				}
+			},
+			{
+				"label": "Ask her about yourself instead",
+				"check": {
+					"stat": "WIS",
+					"dc": 27
+				},
+				"success": {
+					"text": "Her answer stays with you for days.",
+					"effects": {
+						"xp": 80,
+						"skill_points": 1
+					}
+				},
+				"failure": {
+					"text": "She laughs and says nothing useful."
+				}
+			},
+			{
+				"label": "Leave her to her book",
+				"outcome": {
+					"text": "She doesn't look up."
+				}
+			}
+		]
+	},
+	{
+		"id": "ash_storm",
+		"title": "Ash Storm",
+		"text": "The sky darkens and hot ash begins to fall. Cinder imps dance in the storm.",
+		"location": "ashen_lands",
+		"levels": [
+			13,
+			20
+		],
+		"choices": [
+			{
+				"label": "Fight through",
+				"outcome": {
+					"text": "The imps swoop down.",
+					"combat": {
+						"enemies": [
+							"cinder_imp",
+							"cinder_imp"
+						],
+						"victory": {
+							"text": "The storm passes. The imps are cinders."
+						},
+						"flee": {
+							"text": "You take shelter in a ditch."
+						}
+					}
+				}
+			},
+			{
+				"label": "Find shelter",
+				"check": {
+					"stat": "WIS",
+					"dc": 30
+				},
+				"success": {
+					"text": "You find a cave and wait it out.",
+					"effects": {
+						"xp": 40
+					}
+				},
+				"failure": {
+					"text": "The ash burns your lungs.",
+					"effects": {
+						"hp": "-3d6*10"
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "ancient_battlefield",
+		"title": "The Ancient Battlefield",
+		"text": "Rusted armor and bones carpet a silent valley. Something still guards it.",
+		"location": "ashen_lands",
+		"levels": [
+			12,
+			20
+		],
+		"choices": [
+			{
+				"label": "Search the battlefield",
+				"outcome": {
+					"text": "An ash knight rises from the bones.",
+					"combat": {
+						"enemies": [
+							"ash_knight"
+						],
+						"victory": {
+							"text": "The knight crumbles. Its armor hides treasure.",
+							"effects": {
+								"gold": "6d10",
+								"add_items": [
+									"greater_healing_potion"
+								]
+							}
+						},
+						"flee": {
+							"text": "You flee the valley."
+						}
+					}
+				}
+			},
+			{
+				"label": "Honor the fallen",
+				"check": {
+					"stat": "FAI",
+					"dc": 30
+				},
+				"success": {
+					"text": "A blessing rises from the valley.",
+					"effects": {
+						"xp": 100,
+						"full_heal": true
+					}
+				},
+				"failure": {
+					"text": "The dead are silent."
+				}
+			},
+			{
+				"label": "Skirt the valley",
+				"outcome": {
+					"text": "You go the long way round."
+				}
+			}
+		]
+	},
+	{
+		"id": "elite_ambush",
+		"title": "Hired Killers",
+		"text": "Two figures in matching grey step out of the shadows. \"Nothing personal. Someone paid well.\"",
+		"location": "ashen_lands",
+		"levels": [
+			12,
+			20
+		],
+		"choices": [
+			{
+				"label": "Fight",
+				"outcome": {
+					"text": "They draw in perfect unison.",
+					"combat": {
+						"enemies": [
+							"elite_mercenary",
+							"elite_mercenary"
+						],
+						"victory": {
+							"text": "They fall. Their purses are heavy with your bounty.",
+							"effects": {
+								"gold": "5d10"
+							}
+						},
+						"flee": {
+							"text": "You escape into the crowd."
+						},
+						"parley": {
+							"text": "You offer to double their fee. They consider, then melt away.",
+							"effects": {
+								"gold": -50
+							}
+						},
+						"parley_dc": 32
+					}
+				}
+			},
+			{
+				"label": "Lose them in the crowd",
+				"check": {
+					"stat": "DEX",
+					"dc": 31
+				},
+				"success": {
+					"text": "They never find you again.",
+					"effects": {
+						"xp": 60
+					}
+				},
+				"failure": {
+					"text": "They corner you.",
+					"combat": {
+						"enemies": [
+							"elite_mercenary",
+							"elite_mercenary"
+						],
+						"victory": {
+							"text": "They fall."
+						},
+						"flee": {
+							"text": "You escape."
+						}
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "dragon_tracks",
+		"title": "Scorched Earth",
+		"text": "A swath of scorched forest, trees burned to stumps. Something huge passed here.",
+		"location": "ashen_lands",
+		"levels": [
+			14,
+			20
+		],
+		"choices": [
+			{
+				"label": "Follow the tracks",
+				"check": {
+					"stat": "WIS",
+					"dc": 31
+				},
+				"success": {
+					"text": "You learn its habits and find a shed scale.",
+					"effects": {
+						"add_items": [
+							"drake_scale"
+						],
+						"xp": 80
+					}
+				},
+				"failure": {
+					"text": "You walk into an imp roost.",
+					"combat": {
+						"enemies": [
+							"cinder_imp",
+							"cinder_imp"
+						],
+						"victory": {
+							"text": "The imps are cinders."
+						},
+						"flee": {
+							"text": "You flee."
+						}
+					}
+				}
+			},
+			{
+				"label": "Gather charcoal and move on",
+				"outcome": {
+					"text": "It sells, barely.",
+					"effects": {
+						"gold": "2d10"
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "highland_inn",
+		"title": "The Highland Inn",
+		"text": "A stone inn high in the passes, warm and loud with travelers.",
+		"location": "town",
+		"levels": [
+			8
+		],
+		"weight": 8,
+		"choices": [
+			{
+				"label": "Rent a room (20 gold)",
+				"requires": {
+					"gold": 20
+				},
+				"outcome": {
+					"text": "Hot stew, a soft bed.",
+					"effects": {
+						"gold": -20,
+						"full_heal": true
+					}
+				}
+			},
+			{
+				"label": "Listen to the travelers' tales",
+				"outcome": {
+					"text": "One story sticks with you.",
+					"effects": {
+						"xp": 40
+					}
+				}
+			},
+			{
+				"label": "Move on",
+				"outcome": {
+					"text": "Back into the cold."
+				}
+			}
+		]
+	},
+	{
+		"id": "veterans_duel",
+		"title": "A Veteran's Challenge",
+		"text": "A one-eyed veteran blocks the road. \"I'll teach you a lesson. Literally. If you can hit me.\"",
+		"location": "highlands",
+		"levels": [
+			6,
+			18
+		],
+		"choices": [
+			{
+				"label": "Spar with him (STR)",
+				"check": {
+					"stat": "STR",
+					"dc": 29
+				},
+				"success": {
+					"text": "He grins and teaches you a trick or two.",
+					"effects": {
+						"xp": 80,
+						"skill_points": 1
+					}
+				},
+				"failure": {
+					"text": "He knocks you flat.",
+					"effects": {
+						"hp": "-2d6*10",
+						"xp": 30
+					}
+				}
+			},
+			{
+				"label": "Spar with him (DEX)",
+				"check": {
+					"stat": "DEX",
+					"dc": 29
+				},
+				"success": {
+					"text": "You land a tap. He laughs and shows you a feint.",
+					"effects": {
+						"xp": 80,
+						"skill_points": 1
+					}
+				},
+				"failure": {
+					"text": "He trips you neatly.",
+					"effects": {
+						"hp": "-2d6*10",
+						"xp": 30
+					}
+				}
+			},
+			{
+				"label": "Decline",
+				"outcome": {
+					"text": "\"Your loss.\""
+				}
+			}
+		]
+	}
+]

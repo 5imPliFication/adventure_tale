@@ -1,0 +1,210 @@
+[
+	{
+		"id": "weapon_attack",
+		"name": "Attack",
+		"description": "Strike with your main-hand weapon. Free.",
+		"kind": "attack",
+		"stat": "weapon"
+	},
+	{
+		"id": "second_wind",
+		"name": "Second Wind",
+		"description": "Catch your breath and heal. Scales with END.",
+		"kind": "heal",
+		"heal": "2d10+10",
+		"scaling": {
+			"END": 1.0
+		},
+		"mana_cost": 12
+	},
+	{
+		"id": "power_strike",
+		"name": "Power Strike",
+		"description": "Put your whole body into one blow: weapon ATK +15, 60% chance to Sunder (DEF −15%).",
+		"kind": "attack",
+		"stat": "weapon",
+		"power": 15,
+		"mana_cost": 10,
+		"applies": [
+			{
+				"status": "sunder",
+				"level": 1,
+				"chance": 0.6
+			}
+		]
+	},
+	{
+		"id": "sneak_attack",
+		"name": "Sneak Attack",
+		"description": "A precise strike at a weak spot: weapon ATK +20, causes Bleed II.",
+		"kind": "attack",
+		"stat": "weapon",
+		"power": 20,
+		"mana_cost": 10,
+		"applies": [
+			{
+				"status": "bleed",
+				"level": 2,
+				"chance": 1.0
+			}
+		]
+	},
+	{
+		"id": "fire_bolt",
+		"name": "Fire Bolt",
+		"description": "Hurl fire. Scales with INT and equipped magic.",
+		"kind": "attack",
+		"power": 14,
+		"scaling": {
+			"INT": 1.0
+		},
+		"mana_cost": 4,
+		"element": "fire",
+		"applies": [
+			{
+				"status": "burn",
+				"level": 1,
+				"chance": 0.3
+			}
+		]
+	},
+	{
+		"id": "fireball",
+		"name": "Fireball",
+		"description": "An exploding sphere of flame that hits every enemy. Scales with INT.",
+		"kind": "attack",
+		"area": true,
+		"power": 4,
+		"scaling": {
+			"INT": 0.8
+		},
+		"mana_cost": 14,
+		"element": "fire",
+		"applies": [
+			{
+				"status": "burn",
+				"level": 1,
+				"chance": 0.4
+			}
+		]
+	},
+	{
+		"id": "magic_missile",
+		"name": "Magic Missile",
+		"description": "Darts of force that ignore DEF. Scales with INT.",
+		"kind": "auto",
+		"power": 8,
+		"scaling": {
+			"INT": 0.8
+		},
+		"mana_cost": 12,
+		"element": "arcane"
+	},
+	{
+		"id": "sacred_flame",
+		"name": "Sacred Flame",
+		"description": "Radiant fire from above. Scales with FAI and equipped magic.",
+		"kind": "attack",
+		"power": 14,
+		"scaling": {
+			"FAI": 1.0
+		},
+		"mana_cost": 5,
+		"element": "holy"
+	},
+	{
+		"id": "cure_wounds",
+		"name": "Cure Wounds",
+		"description": "A healing prayer. Scales with FAI.",
+		"kind": "heal",
+		"heal": "3d10+10",
+		"scaling": {
+			"FAI": 1.5
+		},
+		"mana_cost": 12
+	},
+	{
+		"id": "shield_wall",
+		"name": "Shield Wall",
+		"description": "Brace behind your guard: Fortify II and Riposte I for 3 rounds.",
+		"kind": "buff",
+		"mana_cost": 8,
+		"applies": [
+			{
+				"status": "fortify",
+				"level": 2,
+				"target": "self"
+			},
+			{
+				"status": "riposte",
+				"level": 1,
+				"target": "self"
+			}
+		]
+	},
+	{
+		"id": "vanish",
+		"name": "Vanish",
+		"description": "Melt into the shadows: Stealth (next attack auto-crits, +30% dodge).",
+		"kind": "buff",
+		"mana_cost": 8,
+		"applies": [
+			{
+				"status": "stealth",
+				"level": 1,
+				"target": "self"
+			}
+		]
+	},
+	{
+		"id": "frost_nova",
+		"name": "Frost Nova",
+		"description": "A burst of ice that chills every enemy. Scales with INT.",
+		"kind": "attack",
+		"area": true,
+		"element": "frost",
+		"power": 2,
+		"scaling": {
+			"INT": 0.6
+		},
+		"mana_cost": 10,
+		"applies": [
+			{
+				"status": "chill",
+				"level": 2,
+				"chance": 0.8
+			}
+		]
+	},
+	{
+		"id": "bless",
+		"name": "Bless",
+		"description": "Call on your god: Bless II (ATK/DEF +20%, status resist +20%).",
+		"kind": "buff",
+		"mana_cost": 10,
+		"applies": [
+			{
+				"status": "bless",
+				"level": 2,
+				"target": "self"
+			}
+		]
+	},
+	{
+		"id": "smite",
+		"name": "Smite",
+		"description": "Holy fire through your weapon: weapon ATK +12 as holy damage, may Stun.",
+		"kind": "attack",
+		"stat": "weapon",
+		"power": 12,
+		"element": "holy",
+		"mana_cost": 9,
+		"applies": [
+			{
+				"status": "stun",
+				"level": 1,
+				"chance": 0.25
+			}
+		]
+	}
+]

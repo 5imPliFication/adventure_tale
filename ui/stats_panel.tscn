@@ -1,0 +1,269 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/stats_panel.gd" id="1_stats"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.22, 0.12, 0.12, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.78, 0.27, 0.25, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mp_bg"]
+bg_color = Color(0.11, 0.14, 0.24, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mp_fill"]
+bg_color = Color(0.3, 0.5, 0.92, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="StatsPanel" type="PanelContainer"]
+custom_minimum_size = Vector2(360, 0)
+size_flags_horizontal = 0
+size_flags_vertical = 3
+script = ExtResource("1_stats")
+
+[node name="Tabs" type="TabContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+current_tab = 0
+
+[node name="Character" type="ScrollContainer" parent="Tabs"]
+layout_mode = 2
+horizontal_scroll_mode = 3
+metadata/_tab_index = 0
+
+[node name="Margin" type="MarginContainer" parent="Tabs/Character"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Tabs/Character/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NameLabel" type="Label" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Name"
+
+[node name="ClassLabel" type="Label" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Level 1 Class"
+
+[node name="HpBar" type="ProgressBar" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+show_percentage = false
+
+[node name="HpLabel" type="Label" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HP 0 / 0"
+
+[node name="ManaBar" type="ProgressBar" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_mp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_mp_fill")
+show_percentage = false
+
+[node name="ManaLabel" type="Label" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.55, 0.7, 1, 1)
+text = "Mana 0 / 0"
+
+[node name="CombatStats" type="HBoxContainer" parent="Tabs/Character/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="AtkLabel" type="Label" parent="Tabs/Character/Margin/VBox/CombatStats"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.93, 0.55, 0.45, 1)
+theme_override_font_sizes/font_size = 22
+text = "ATK 0"
+
+[node name="DefLabel" type="Label" parent="Tabs/Character/Margin/VBox/CombatStats"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme_override_colors/font_color = Color(0.5, 0.72, 0.93, 1)
+theme_override_font_sizes/font_size = 22
+text = "DEF 0"
+
+[node name="StatsHint" type="Label" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.62, 0.66, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+text = "Breakdown"
+
+[node name="GoldLabel" type="Label" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.64, 0.25, 1)
+text = "Gold 0"
+
+[node name="TurnLabel" type="Label" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Turn 0"
+
+[node name="AbilitiesHeader" type="Label" parent="Tabs/Character/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.64, 0.25, 1)
+text = "Abilities  (* proficient)"
+
+[node name="SkillPoints" type="Label" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.85, 0.5, 1)
+autowrap_mode = 3
+text = ""
+
+[node name="Abilities" type="GridContainer" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 2
+columns = 4
+
+[node name="PassivesHeader" type="Label" parent="Tabs/Character/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.64, 0.25, 1)
+text = "Combat passives"
+
+[node name="PassivesLabel" type="Label" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "(none)"
+
+[node name="CompanionHeader" type="Label" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.64, 0.25, 1)
+text = "Companion"
+
+[node name="CompanionLabel" type="Label" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = ""
+
+[node name="TraitsHeader" type="Label" parent="Tabs/Character/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.64, 0.25, 1)
+text = "Traits"
+
+[node name="TraitsLabel" type="Label" parent="Tabs/Character/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+autowrap_mode = 3
+text = "(none)"
+
+[node name="Inventory" type="ScrollContainer" parent="Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 3
+metadata/_tab_index = 1
+
+[node name="Margin" type="MarginContainer" parent="Tabs/Inventory"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Tabs/Inventory/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="InvSummary" type="Label" parent="Tabs/Inventory/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ATK 0 · DEF 0 · Gold 0"
+
+[node name="EquipHeader" type="Label" parent="Tabs/Inventory/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.64, 0.25, 1)
+text = "Equipped"
+
+[node name="Slots" type="GridContainer" parent="Tabs/Inventory/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+columns = 3
+
+[node name="BagHeader" type="Label" parent="Tabs/Inventory/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.64, 0.25, 1)
+text = "Bag"
+
+[node name="Bag" type="VBoxContainer" parent="Tabs/Inventory/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="InvNote" type="Label" parent="Tabs/Inventory/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.62, 0.66, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+text = ""
+
+[node name="Journal" type="ScrollContainer" parent="Tabs"]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 3
+metadata/_tab_index = 2
+
+[node name="Margin" type="MarginContainer" parent="Tabs/Journal"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="JournalText" type="RichTextLabel" parent="Tabs/Journal/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+text = ""

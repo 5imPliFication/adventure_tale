@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/shop_panel.gd" id="1_shop"]
+
+[node name="ShopPanel" type="VBoxContainer"]
+theme_override_constants/separation = 12
+script = ExtResource("1_shop")
+
+[node name="ShopName" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.64, 0.25, 1)
+theme_override_font_sizes/font_size = 22
+text = "Shop"
+
+[node name="Greeting" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+text = "Greeting"
+
+[node name="ShopGold" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.64, 0.25, 1)
+text = "Your gold: 0"
+
+[node name="Columns" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="BuyColumn" type="VBoxContainer" parent="Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BuyHeader" type="Label" parent="Columns/BuyColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.64, 0.25, 1)
+text = "For sale"
+
+[node name="BuyList" type="VBoxContainer" parent="Columns/BuyColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SellColumn" type="VBoxContainer" parent="Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SellHeader" type="Label" parent="Columns/SellColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.64, 0.25, 1)
+text = "Sell from your bag"
+
+[node name="SellList" type="VBoxContainer" parent="Columns/SellColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LeaveButton" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Leave"

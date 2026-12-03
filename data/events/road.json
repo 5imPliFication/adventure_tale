@@ -1,0 +1,720 @@
+[
+	{
+		"id": "road_begins",
+		"title": "The Road Begins",
+		"text": "{name} the {class} stands at the edge of the village with everything they own on their back. The road splits: one way into the old forest, the other toward the market towns.",
+		"location": "forest_road",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Take the forest road",
+				"outcome": {
+					"text": "The trees close in overhead. It is cool and quiet.",
+					"effects": {
+						"set_flags": [
+							"chose_forest"
+						],
+						"xp": 5
+					}
+				}
+			},
+			{
+				"label": "Take the market road",
+				"outcome": {
+					"text": "Carts rattle past. A farmer tosses you a coin for helping with a stuck wheel.",
+					"effects": {
+						"gold": 3
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "quiet_road",
+		"title": "A Quiet Stretch",
+		"text": "Nothing stirs on the road today. Birds, wind, the crunch of your boots.",
+		"location": "forest_road",
+		"weight": 2,
+		"choices": [
+			{
+				"label": "Rest by the roadside",
+				"outcome": {
+					"text": "You doze in the sun and wake a little less sore.",
+					"effects": {
+						"hp": "1d4*10"
+					}
+				}
+			},
+			{
+				"label": "Press on",
+				"outcome": {
+					"text": "You make good time.",
+					"effects": {
+						"xp": 5
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "goblin_toll",
+		"title": "The Toll Bridge",
+		"text": "Three goblins have strung a rope across a rickety bridge. \"Toll!\" squeaks the biggest. \"Five gold or you swim!\"",
+		"location": "forest_road",
+		"choices": [
+			{
+				"label": "Pay the toll",
+				"requires": {
+					"gold": 5
+				},
+				"outcome": {
+					"text": "They bite every coin before letting you pass.",
+					"effects": {
+						"gold": -5
+					}
+				}
+			},
+			{
+				"label": "Convince them you're the royal toll inspector",
+				"check": {
+					"stat": "CHA",
+					"dc": 22
+				},
+				"success": {
+					"text": "They salute, pay YOU two gold for the inspection, and flee.",
+					"effects": {
+						"gold": 2,
+						"xp": 20
+					}
+				},
+				"failure": {
+					"text": "\"Liar!\" They draw rusty knives.",
+					"next": "goblin_fight"
+				}
+			},
+			{
+				"label": "Tell them a joke so good they forget the toll",
+				"requires": {
+					"stats": {
+						"CHA": 14
+					}
+				},
+				"outcome": {
+					"text": "The goblins laugh until they cry, then wave you across, hiccuping.",
+					"effects": {
+						"xp": 20
+					}
+				}
+			},
+			{
+				"label": "Cut the rope while they're arguing",
+				"requires": {
+					"class": "rogue"
+				},
+				"hide_if_locked": true,
+				"check": {
+					"stat": "DEX",
+					"dc": 20
+				},
+				"success": {
+					"text": "The rope snaps, the goblins tumble into the river, and their purse stays behind.",
+					"effects": {
+						"gold": "2d4",
+						"xp": 25
+					}
+				},
+				"failure": {
+					"text": "Your knife slips. They notice.",
+					"next": "goblin_fight"
+				}
+			},
+			{
+				"label": "Charge through",
+				"outcome": {
+					"text": "You lower your shoulder and run at them.",
+					"next": "goblin_fight"
+				}
+			}
+		],
+		"levels": [
+			1,
+			6
+		]
+	},
+	{
+		"id": "goblin_fight",
+		"title": "Goblins Attack",
+		"text": "Two goblins circle you, jabbing with rusty knives, while the third hangs back to cheer.",
+		"location": "forest_road",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Fight them",
+				"outcome": {
+					"text": "You draw steel. The goblins shriek and rush you.",
+					"combat": {
+						"enemies": [
+							"goblin",
+							"goblin"
+						],
+						"victory": {
+							"text": "The last goblin drops. The bridge is yours."
+						},
+						"flee": {
+							"text": "You sprint back the way you came, goblin laughter ringing behind you."
+						},
+						"parley": {
+							"text": "You convince the goblins there's a much richer traveler just behind you. They scamper off.",
+							"effects": {
+								"xp": 15
+							}
+						}
+					}
+				}
+			},
+			{
+				"label": "Run for it",
+				"check": {
+					"stat": "DEX",
+					"dc": 21,
+					"disadvantage_if": {
+						"traits": "injured_leg"
+					}
+				},
+				"success": {
+					"text": "You leave them shrieking behind you.",
+					"effects": {
+						"xp": 10
+					}
+				},
+				"failure": {
+					"text": "A thrown rock catches your knee as you flee.",
+					"effects": {
+						"hp": "-1d4*10",
+						"add_traits": [
+							"injured_leg"
+						]
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "pit_trap",
+		"title": "Loose Earth",
+		"text": "The ground on the path ahead looks freshly turned.",
+		"location": "ruins",
+		"choices": [
+			{
+				"label": "Leap across",
+				"check": {
+					"stat": "DEX",
+					"dc": 23
+				},
+				"success": {
+					"text": "You clear the pit with room to spare.",
+					"effects": {
+						"xp": 15
+					}
+				},
+				"failure": {
+					"text": "The ground gives way. You land hard on wooden stakes.",
+					"effects": {
+						"hp": "-2d4*10"
+					}
+				}
+			},
+			{
+				"label": "Search for a way around",
+				"check": {
+					"stat": "WIS",
+					"dc": 21
+				},
+				"success": {
+					"text": "You find the hunters' safe path, and their dropped pouch.",
+					"effects": {
+						"xp": 15,
+						"gold": 4
+					}
+				},
+				"failure": {
+					"text": "Hours of crashing through brambles later, you're past it.",
+					"effects": {
+						"hp": -10
+					}
+				}
+			},
+			{
+				"label": "Turn back and find another road",
+				"outcome": {
+					"text": "Better safe than skewered."
+				}
+			}
+		],
+		"levels": [
+			1,
+			8
+		]
+	},
+	{
+		"id": "river_crossing",
+		"title": "Swollen River",
+		"text": "Spring rains have turned the ford into a brown, rushing torrent.",
+		"location": "river",
+		"choices": [
+			{
+				"label": "Tie off a rope and cross safely",
+				"requires": {
+					"items": "rope"
+				},
+				"outcome": {
+					"text": "Slow, wet, and completely safe.",
+					"effects": {
+						"xp": 10
+					}
+				}
+			},
+			{
+				"label": "Swim for it",
+				"check": {
+					"stat": "STR",
+					"dc": 23
+				},
+				"success": {
+					"text": "You haul yourself out on the far bank, gasping.",
+					"effects": {
+						"xp": 20
+					}
+				},
+				"failure": {
+					"text": "The current drags you under. You come up downstream, battered and lighter of purse.",
+					"effects": {
+						"hp": "-1d6*10",
+						"gold": "-1d6"
+					}
+				}
+			},
+			{
+				"label": "Wait for the water to drop",
+				"outcome": {
+					"text": "A cold, hungry night on the bank. By morning the ford is passable.",
+					"effects": {
+						"hp": -10
+					}
+				}
+			}
+		],
+		"levels": [
+			1,
+			10
+		]
+	},
+	{
+		"id": "traveling_merchant",
+		"title": "A Traveling Merchant",
+		"text": "A cheerful merchant with an overloaded mule waves you down. \"Potions! Rope! Trinkets! Everything a hero needs!\"",
+		"location": "town",
+		"choices": [
+			{
+				"label": "Browse the wares",
+				"outcome": {
+					"text": "The merchant throws back a tarp with a flourish.",
+					"shop": "traveling_merchant"
+				}
+			},
+			{
+				"label": "Move along",
+				"outcome": {
+					"text": "\"Your loss, friend!\""
+				}
+			}
+		],
+		"levels": [
+			1
+		]
+	},
+	{
+		"id": "roadside_inn",
+		"title": "The Crooked Lantern",
+		"text": "A warm inn glows at the crossroads. Inside, a fire, a stew pot, and a room full of loud locals.",
+		"location": "town",
+		"choices": [
+			{
+				"label": "Rent a bed (5 gold)",
+				"requires": {
+					"gold": 5
+				},
+				"outcome": {
+					"text": "Clean sheets. You sleep like the dead, minus the dying.",
+					"effects": {
+						"gold": -5,
+						"full_heal": true,
+						"remove_traits": [
+							"injured_leg"
+						]
+					}
+				}
+			},
+			{
+				"label": "Buy a round and listen to gossip (2 gold)",
+				"requires": {
+					"gold": 2,
+					"no_flags": "heard_crypt_rumor"
+				},
+				"outcome": {
+					"text": "An old shepherd mutters about a crypt in the hills where \"the lights move at night.\"",
+					"effects": {
+						"gold": -2,
+						"set_flags": [
+							"heard_crypt_rumor"
+						]
+					}
+				}
+			},
+			{
+				"label": "Arm-wrestle the blacksmith for coin",
+				"check": {
+					"stat": "STR",
+					"dc": 24
+				},
+				"success": {
+					"text": "The room roars as his knuckles hit the table.",
+					"effects": {
+						"gold": 8,
+						"xp": 15
+					}
+				},
+				"failure": {
+					"text": "Your wrist will remember this.",
+					"effects": {
+						"hp": -20,
+						"gold": -2
+					}
+				}
+			},
+			{
+				"label": "Sleep in the stable for free",
+				"outcome": {
+					"text": "Straw, a horse's breath, and a little rest.",
+					"effects": {
+						"hp": "1d4*10"
+					}
+				}
+			}
+		],
+		"levels": [
+			1
+		]
+	},
+	{
+		"id": "wayside_shrine",
+		"title": "Wayside Shrine",
+		"text": "A moss-covered shrine to a forgotten god. Fresh flowers sit at its base, though no one lives nearby.",
+		"location": "deep_forest",
+		"once": true,
+		"choices": [
+			{
+				"label": "Kneel and pray",
+				"check": {
+					"stat": "FAI",
+					"dc": 22
+				},
+				"success": {
+					"text": "Warmth spreads through you. Something is listening.",
+					"effects": {
+						"add_traits": [
+							"blessed"
+						],
+						"full_heal": true
+					}
+				},
+				"failure": {
+					"text": "Silence. Your knees are damp.",
+					"effects": {
+						"xp": 5
+					}
+				}
+			},
+			{
+				"label": "Study the worn inscription",
+				"check": {
+					"stat": "INT",
+					"dc": 23
+				},
+				"success": {
+					"text": "It's a map: the hills, and a crypt marked with a warning.",
+					"effects": {
+						"xp": 20,
+						"set_flags": [
+							"heard_crypt_rumor"
+						]
+					}
+				},
+				"failure": {
+					"text": "The letters are too worn to read."
+				}
+			},
+			{
+				"label": "Take the offering coins",
+				"outcome": {
+					"text": "Six coppers. You feel watched the rest of the day.",
+					"effects": {
+						"gold": 1,
+						"add_traits": [
+							"injured_leg"
+						]
+					}
+				}
+			},
+			{
+				"label": "Leave it be",
+				"outcome": {
+					"text": "You nod respectfully and move on."
+				}
+			}
+		],
+		"levels": [
+			1,
+			10
+		]
+	},
+	{
+		"id": "wolf_pack",
+		"title": "Eyes in the Dark",
+		"text": "Night falls. Around your campfire, yellow eyes blink in the dark. Wolves, and hungry ones.",
+		"location": "night_camp",
+		"choices": [
+			{
+				"label": "Stand tall and shout them off",
+				"check": {
+					"stat": "CHA",
+					"dc": 22
+				},
+				"success": {
+					"text": "The pack slinks away. Not worth the trouble.",
+					"effects": {
+						"xp": 20
+					}
+				},
+				"failure": {
+					"text": "They test you anyway. You drive them off, bitten.",
+					"effects": {
+						"hp": "-1d6*10",
+						"xp": 10
+					}
+				}
+			},
+			{
+				"label": "Feed the fire and hold your ground",
+				"check": {
+					"stat": "END",
+					"dc": 21
+				},
+				"success": {
+					"text": "You stay awake all night. At dawn they're gone.",
+					"effects": {
+						"xp": 15
+					}
+				},
+				"failure": {
+					"text": "You nod off. You wake to teeth.",
+					"effects": {
+						"hp": "-1d8*10"
+					}
+				}
+			},
+			{
+				"label": "Fight the pack leader",
+				"outcome": {
+					"text": "You grab a burning brand and step toward the biggest wolf. It accepts the challenge.",
+					"combat": {
+						"enemies": [
+							"wolf"
+						],
+						"victory": {
+							"text": "The leader falls. The rest of the pack melts into the dark.",
+							"effects": {
+								"xp": 10
+							}
+						},
+						"flee": {
+							"text": "You scramble up a tree and wait for dawn.",
+							"effects": {
+								"hp": -10
+							}
+						}
+					}
+				}
+			},
+			{
+				"label": "Climb a tree and wait",
+				"outcome": {
+					"text": "A long, cold, sleepless night in the branches.",
+					"effects": {
+						"hp": -10
+					}
+				}
+			}
+		],
+		"levels": [
+			1,
+			8
+		]
+	},
+	{
+		"id": "lost_child",
+		"title": "A Crying Child",
+		"text": "A child sits by the road, sobbing. They wandered from a farm and can't find the way home.",
+		"location": "forest_road",
+		"once": true,
+		"choices": [
+			{
+				"label": "Track their footprints back",
+				"check": {
+					"stat": "WIS",
+					"dc": 22
+				},
+				"success": {
+					"text": "You follow the trail to a frantic farmhouse. The family presses coins and bread on you.",
+					"effects": {
+						"gold": 6,
+						"xp": 25,
+						"hp": 20
+					}
+				},
+				"failure": {
+					"text": "You wander for hours before a search party finds you both.",
+					"effects": {
+						"xp": 10,
+						"hp": -10
+					}
+				}
+			},
+			{
+				"label": "Take them to the nearest town",
+				"outcome": {
+					"text": "A long detour, but the town watch will see them home.",
+					"effects": {
+						"xp": 15
+					}
+				}
+			},
+			{
+				"label": "Point vaguely toward the farms and walk on",
+				"outcome": {
+					"text": "The crying fades behind you."
+				}
+			}
+		],
+		"levels": [
+			1,
+			8
+		]
+	},
+	{
+		"id": "settle_down",
+		"title": "A Place to Stay",
+		"text": "A quiet village needs a new guard captain. The pay is fair and the beds are soft. They'd like it to be you.",
+		"location": "highlands",
+		"weight": 4,
+		"choices": [
+			{
+				"label": "Accept, and hang up your pack",
+				"outcome": {
+					"text": "{name} lives out their days keeping the peace. The road goes on without them.",
+					"effects": {
+						"end_run": "retired"
+					}
+				}
+			},
+			{
+				"label": "Decline: the road still calls",
+				"outcome": {
+					"text": "You thank them and walk on.",
+					"effects": {
+						"xp": 10
+					}
+				}
+			}
+		],
+		"levels": [
+			5
+		]
+	},
+	{
+		"id": "bandit_ambush",
+		"title": "Ambush!",
+		"text": "A bandit steps out from behind a tree, blade drawn. \"Your purse, traveler. Now.\"",
+		"location": "forest_road",
+		"choices": [
+			{
+				"label": "Hand over your gold",
+				"requires": {
+					"gold": 1
+				},
+				"outcome": {
+					"text": "The bandit takes everything and vanishes into the brush.",
+					"effects": {
+						"gold": -999
+					}
+				}
+			},
+			{
+				"label": "Talk them down",
+				"check": {
+					"stat": "CHA",
+					"dc": 24
+				},
+				"success": {
+					"text": "You talk about hard times and honest work until they lower the blade and walk away.",
+					"effects": {
+						"xp": 25
+					}
+				},
+				"failure": {
+					"text": "\"Enough talk!\"",
+					"combat": {
+						"enemies": [
+							"bandit"
+						],
+						"victory": {
+							"text": "The bandit won't be robbing anyone else."
+						},
+						"flee": {
+							"text": "You dive into the undergrowth and lose them."
+						},
+						"parley": {
+							"text": "You talk about hard times until the bandit lowers the blade and walks away.",
+							"effects": {
+								"xp": 20
+							}
+						}
+					}
+				}
+			},
+			{
+				"label": "Fight",
+				"outcome": {
+					"text": "You answer steel with steel.",
+					"combat": {
+						"enemies": [
+							"bandit"
+						],
+						"victory": {
+							"text": "The bandit won't be robbing anyone else."
+						},
+						"flee": {
+							"text": "You dive into the undergrowth and lose them."
+						},
+						"parley": {
+							"text": "You talk about hard times until the bandit lowers the blade and walks away.",
+							"effects": {
+								"xp": 20
+							}
+						}
+					}
+				}
+			}
+		]
+	}
+]

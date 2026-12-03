@@ -1,0 +1,977 @@
+[
+	{
+		"id": "goblin",
+		"name": "Goblin",
+		"description": "Small, mean, and armed with a rusty knife.",
+		"hp": "2d10+25",
+		"atk": 34,
+		"def": 8,
+		"attack_name": "stabs",
+		"xp": 15,
+		"gold": "1d4",
+		"loot": [
+			{
+				"item": "goblin_trinket",
+				"chance": 0.4
+			},
+			{
+				"item": "dagger",
+				"chance": 0.1
+			}
+		],
+		"parley": true,
+		"specials": [
+			{
+				"name": "Dirty Stab",
+				"chance": 0.2,
+				"atk_mult": 1.2,
+				"applies": [
+					{
+						"status": "bleed",
+						"level": 1,
+						"chance": 0.6
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "wolf",
+		"name": "Wolf",
+		"description": "Lean, grey, and very hungry.",
+		"hp": "2d10+35",
+		"atk": 40,
+		"def": 8,
+		"attack_name": "bites",
+		"xp": 20,
+		"loot": [
+			{
+				"item": "wolf_pelt",
+				"chance": 0.7
+			}
+		],
+		"passives": {
+			"on_hit": [
+				{
+					"status": "bleed",
+					"level": 1,
+					"chance": 0.25
+				}
+			],
+			"dodge": 0.05
+		},
+		"tags": [
+			"beast"
+		]
+	},
+	{
+		"id": "giant_spider",
+		"name": "Giant Spider",
+		"description": "Eight legs, too many eyes.",
+		"hp": "2d10+30",
+		"atk": 36,
+		"def": 6,
+		"attack_name": "bites",
+		"xp": 20,
+		"loot": [
+			{
+				"item": "spider_silk",
+				"chance": 0.6
+			}
+		],
+		"passives": {
+			"on_hit": [
+				{
+					"status": "poison",
+					"level": 1,
+					"chance": 0.4
+				}
+			],
+			"immune": [
+				"poison"
+			]
+		},
+		"tags": [
+			"beast"
+		]
+	},
+	{
+		"id": "bandit",
+		"name": "Bandit",
+		"description": "A desperate cutthroat with a notched blade.",
+		"hp": "3d10+35",
+		"atk": 40,
+		"def": 12,
+		"attack_name": "slashes",
+		"xp": 25,
+		"gold": "2d6",
+		"loot": [
+			{
+				"item": "healing_potion",
+				"chance": 0.25
+			},
+			{
+				"item": "rusty_sword",
+				"chance": 0.2
+			},
+			{
+				"item": "leather_leggings",
+				"chance": 0.1
+			}
+		],
+		"parley": true
+	},
+	{
+		"id": "skeleton",
+		"name": "Skeleton",
+		"description": "Old bones held together by older magic.",
+		"hp": "3d10+45",
+		"atk": 46,
+		"def": 16,
+		"attack_name": "slashes",
+		"xp": 40,
+		"loot": [
+			{
+				"item": "old_coin",
+				"chance": 0.6
+			},
+			{
+				"item": "short_sword",
+				"chance": 0.2
+			},
+			{
+				"item": "bone_relic",
+				"chance": 0.3
+			}
+		],
+		"passives": {
+			"resist": {
+				"physical": 0.2,
+				"holy": -0.5
+			},
+			"immune": [
+				"bleed",
+				"poison"
+			]
+		},
+		"tags": [
+			"undead"
+		]
+	},
+	{
+		"id": "mimic",
+		"name": "Mimic",
+		"description": "The chest has teeth.",
+		"hp": "4d10+60",
+		"atk": 52,
+		"def": 18,
+		"attack_name": "chomps",
+		"xp": 60,
+		"gold": "3d6",
+		"loot": [
+			{
+				"item": "gemstone",
+				"chance": 0.8
+			}
+		],
+		"passives": {
+			"counter": 1,
+			"resist": {
+				"physical": 0.1
+			}
+		}
+	},
+	{
+		"id": "bandit_leader",
+		"name": "Bandit Leader",
+		"description": "Scarred, smiling, and wearing someone else's armor.",
+		"hp": "5d10+90",
+		"atk": 48,
+		"def": 20,
+		"attack_name": "cuts",
+		"xp": 80,
+		"gold": "4d6",
+		"loot": [
+			{
+				"item": "chain_greaves",
+				"chance": 0.5
+			},
+			{
+				"item": "ring_of_might",
+				"chance": 0.2
+			}
+		],
+		"parley": true,
+		"specials": [
+			{
+				"name": "Pocket Sand",
+				"chance": 0.2,
+				"atk_mult": 0.8,
+				"applies": [
+					{
+						"status": "weaken",
+						"level": 1,
+						"chance": 0.8
+					}
+				]
+			}
+		],
+		"phases": [
+			{
+				"hp_below": 0.5,
+				"text": "Grin snarls and fights like a cornered animal! (Rage I)",
+				"applies": [
+					{
+						"status": "rage",
+						"level": 1
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "shadow_wraith",
+		"name": "Shadow Wraith",
+		"description": "A tatter of darkness with burning eyes.",
+		"hp": "3d10+120",
+		"atk": 82,
+		"def": 18,
+		"attack_name": "drains",
+		"xp": 90,
+		"passives": {
+			"resist": {
+				"physical": 0.4,
+				"holy": -0.5,
+				"frost": 0.3
+			},
+			"immune": [
+				"bleed",
+				"poison"
+			],
+			"on_hit": [
+				{
+					"status": "weaken",
+					"level": 1,
+					"chance": 0.35
+				}
+			],
+			"dodge": 0.1
+		},
+		"tags": [
+			"undead"
+		]
+	},
+	{
+		"id": "stone_golem",
+		"name": "Stone Golem",
+		"description": "A walking wall of carved granite.",
+		"hp": "5d10+240",
+		"atk": 80,
+		"def": 46,
+		"attack_name": "pounds",
+		"xp": 140,
+		"loot": [
+			{
+				"item": "gemstone",
+				"chance": 1.0
+			}
+		],
+		"passives": {
+			"resist": {
+				"physical": 0.4,
+				"arcane": -0.5,
+				"lightning": -0.25,
+				"fire": 0.3
+			},
+			"immune": [
+				"bleed",
+				"poison",
+				"burn"
+			]
+		},
+		"tags": [
+			"construct"
+		],
+		"specials": [
+			{
+				"name": "Crushing Fist",
+				"chance": 0.25,
+				"atk_mult": 1.3,
+				"applies": [
+					{
+						"status": "stun",
+						"level": 1,
+						"chance": 0.5
+					}
+				]
+			}
+		]
+	},
+	{
+		"id": "the_warden",
+		"name": "The Warden",
+		"description": "An armored giant with an eye carved into its helm. The All-Knower's last guardian.",
+		"hp": "6d10+320",
+		"atk": 88,
+		"def": 38,
+		"attack_name": "cleaves",
+		"xp": 250,
+		"gold": "5d10+20",
+		"specials": [
+			{
+				"name": "Cleave",
+				"chance": 0.25,
+				"atk_mult": 1.35,
+				"applies": [
+					{
+						"status": "sunder",
+						"level": 1,
+						"chance": 0.7
+					}
+				]
+			}
+		],
+		"phases": [
+			{
+				"hp_below": 0.5,
+				"text": "The Warden's eye blazes! (Rage II)",
+				"applies": [
+					{
+						"status": "rage",
+						"level": 2
+					}
+				]
+			},
+			{
+				"hp_below": 0.25,
+				"text": "The Warden raises its guard. (Fortify I)",
+				"applies": [
+					{
+						"status": "fortify",
+						"level": 1
+					}
+				]
+			}
+		],
+		"passives": {
+			"counter": 1,
+			"immune": [
+				"stun",
+				"shock"
+			]
+		},
+		"tags": [
+			"boss"
+		]
+	},
+	{
+		"id": "rival",
+		"name": "Brannoc the Bold",
+		"description": "A rival adventurer with more confidence than sense.",
+		"hp": "4d10+60",
+		"atk": 46,
+		"def": 20,
+		"attack_name": "slashes",
+		"xp": 70,
+		"gold": "3d10",
+		"parley": true,
+		"loot": [
+			{
+				"item": "battle_axe",
+				"chance": 0.5
+			}
+		],
+		"passives": {
+			"counter": 1
+		}
+	},
+	{
+		"id": "mine_crawler",
+		"name": "Mine Crawler",
+		"description": "A pale, many-legged thing from the deep tunnels.",
+		"hp": "2d10+30",
+		"atk": 34,
+		"def": 10,
+		"xp": 30,
+		"attack_name": "bites",
+		"tags": [
+			"beast"
+		],
+		"passives": {
+			"on_hit": [
+				{
+					"status": "poison",
+					"level": 1,
+					"chance": 0.35
+				}
+			],
+			"immune": [
+				"poison"
+			]
+		},
+		"loot": [
+			{
+				"item": "copper_ore",
+				"chance": 0.5
+			}
+		]
+	},
+	{
+		"id": "goblin_foreman",
+		"name": "Goblin Foreman",
+		"description": "A goblin in a dented helmet, shouting orders.",
+		"hp": "3d10+45",
+		"atk": 38,
+		"def": 14,
+		"xp": 45,
+		"attack_name": "whacks",
+		"parley": true,
+		"gold": "2d10",
+		"specials": [
+			{
+				"name": "Rally",
+				"chance": 0.25,
+				"atk_mult": 1.0,
+				"applies": [
+					{
+						"status": "weaken",
+						"level": 1,
+						"chance": 0.5
+					}
+				]
+			}
+		],
+		"loot": [
+			{
+				"item": "silver_ore",
+				"chance": 0.8
+			}
+		]
+	},
+	{
+		"id": "cave_troll",
+		"name": "Cave Troll",
+		"description": "A hulking troll whose wounds close as you watch.",
+		"hp": "6d10+150",
+		"atk": 50,
+		"def": 20,
+		"xp": 180,
+		"attack_name": "pounds",
+		"gold": "4d10",
+		"tags": [
+			"giant",
+			"boss"
+		],
+		"passives": {
+			"resist": {
+				"fire": -0.5
+			}
+		},
+		"phases": [
+			{
+				"hp_below": 0.6,
+				"text": "The troll's flesh knits back together! (Regeneration II)",
+				"applies": [
+					{
+						"status": "regen",
+						"level": 2
+					}
+				]
+			}
+		],
+		"specials": [
+			{
+				"name": "Boulder Toss",
+				"chance": 0.2,
+				"atk_mult": 1.4,
+				"applies": [
+					{
+						"status": "stun",
+						"level": 1,
+						"chance": 0.4
+					}
+				]
+			}
+		],
+		"loot": [
+			{
+				"item": "troll_tooth",
+				"chance": 1.0
+			},
+			{
+				"item": "gemstone",
+				"chance": 0.6
+			}
+		]
+	},
+	{
+		"id": "orc_raider",
+		"name": "Orc Raider",
+		"description": "A tusked raider with a jagged cleaver.",
+		"hp": "4d10+70",
+		"atk": 52,
+		"def": 22,
+		"xp": 60,
+		"attack_name": "cleaves",
+		"gold": "2d10",
+		"parley": true,
+		"passives": {
+			"on_hit": [
+				{
+					"status": "bleed",
+					"level": 1,
+					"chance": 0.25
+				}
+			],
+			"crit": 0.1
+		},
+		"loot": [
+			{
+				"item": "battle_axe",
+				"chance": 0.15
+			}
+		]
+	},
+	{
+		"id": "troll",
+		"name": "River Troll",
+		"description": "Huge, stupid, and very hard to kill.",
+		"hp": "6d10+120",
+		"atk": 58,
+		"def": 24,
+		"xp": 120,
+		"attack_name": "smashes",
+		"tags": [
+			"giant"
+		],
+		"passives": {
+			"resist": {
+				"fire": -0.5
+			}
+		},
+		"phases": [
+			{
+				"hp_below": 0.5,
+				"text": "The troll regenerates! (Regeneration I)",
+				"applies": [
+					{
+						"status": "regen",
+						"level": 1
+					}
+				]
+			}
+		],
+		"loot": [
+			{
+				"item": "troll_tooth",
+				"chance": 0.8
+			}
+		]
+	},
+	{
+		"id": "ghoul",
+		"name": "Ghoul",
+		"description": "Grave-hungry. Its claws numb the flesh.",
+		"hp": "4d10+60",
+		"atk": 50,
+		"def": 18,
+		"xp": 60,
+		"attack_name": "claws",
+		"tags": [
+			"undead"
+		],
+		"passives": {
+			"resist": {
+				"holy": -0.5,
+				"physical": 0.1
+			},
+			"immune": [
+				"poison",
+				"bleed"
+			],
+			"on_hit": [
+				{
+					"status": "weaken",
+					"level": 1,
+					"chance": 0.3
+				}
+			]
+		},
+		"loot": [
+			{
+				"item": "bone_relic",
+				"chance": 0.3
+			}
+		]
+	},
+	{
+		"id": "wyvern",
+		"name": "Wyvern",
+		"description": "A winged drake with a venomous tail.",
+		"hp": "6d10+110",
+		"atk": 62,
+		"def": 26,
+		"xp": 140,
+		"attack_name": "stings",
+		"tags": [
+			"beast"
+		],
+		"passives": {
+			"dodge": 0.12,
+			"on_hit": [
+				{
+					"status": "poison",
+					"level": 2,
+					"chance": 0.35
+				}
+			],
+			"resist": {
+				"frost": -0.3
+			}
+		},
+		"loot": [
+			{
+				"item": "drake_scale",
+				"chance": 0.6
+			}
+		]
+	},
+	{
+		"id": "living_statue",
+		"name": "Living Statue",
+		"description": "A sentinel of carved marble.",
+		"hp": "6d10+130",
+		"atk": 56,
+		"def": 40,
+		"xp": 130,
+		"attack_name": "strikes",
+		"tags": [
+			"construct"
+		],
+		"passives": {
+			"resist": {
+				"physical": 0.45,
+				"arcane": -0.5,
+				"lightning": -0.3
+			},
+			"immune": [
+				"bleed",
+				"poison",
+				"burn"
+			]
+		},
+		"loot": [
+			{
+				"item": "gemstone",
+				"chance": 0.7
+			}
+		]
+	},
+	{
+		"id": "drowned_cultist",
+		"name": "Drowned Cultist",
+		"description": "Waterlogged, eyes glowing sea-green.",
+		"hp": "4d10+70",
+		"atk": 54,
+		"def": 22,
+		"xp": 70,
+		"attack_name": "strikes",
+		"tags": [
+			"aquatic",
+			"undead"
+		],
+		"passives": {
+			"resist": {
+				"lightning": -0.5,
+				"fire": 0.5,
+				"frost": 0.3
+			},
+			"immune": [
+				"poison"
+			]
+		},
+		"loot": [
+			{
+				"item": "pearl",
+				"chance": 0.3
+			}
+		]
+	},
+	{
+		"id": "deep_eel",
+		"name": "Deep Eel",
+		"description": "Long as a boat, with a mouth full of needles.",
+		"hp": "5d10+90",
+		"atk": 60,
+		"def": 20,
+		"xp": 100,
+		"attack_name": "bites",
+		"tags": [
+			"aquatic",
+			"beast"
+		],
+		"passives": {
+			"resist": {
+				"lightning": -0.6,
+				"fire": 0.5
+			},
+			"dodge": 0.12,
+			"on_hit": [
+				{
+					"status": "bleed",
+					"level": 2,
+					"chance": 0.3
+				}
+			]
+		},
+		"loot": [
+			{
+				"item": "pearl",
+				"chance": 0.6
+			}
+		]
+	},
+	{
+		"id": "tide_priestess",
+		"name": "The Tide Priestess",
+		"description": "Robed in kelp and pearl, she commands the drowned.",
+		"hp": "8d10+240",
+		"atk": 64,
+		"def": 30,
+		"xp": 320,
+		"attack_name": "lashes",
+		"gold": "6d10+40",
+		"tags": [
+			"aquatic",
+			"boss"
+		],
+		"passives": {
+			"resist": {
+				"lightning": -0.5,
+				"fire": 0.6,
+				"frost": 0.5
+			},
+			"immune": [
+				"poison",
+				"stun"
+			],
+			"status_resist": 0.2
+		},
+		"specials": [
+			{
+				"name": "Drowning Wave",
+				"chance": 0.25,
+				"atk_mult": 1.3,
+				"applies": [
+					{
+						"status": "chill",
+						"level": 2,
+						"chance": 0.8
+					}
+				]
+			}
+		],
+		"phases": [
+			{
+				"hp_below": 0.5,
+				"text": "The Priestess calls the tide to her! (Regeneration II, Fortify I)",
+				"applies": [
+					{
+						"status": "regen",
+						"level": 2
+					},
+					{
+						"status": "fortify",
+						"level": 1
+					}
+				]
+			}
+		],
+		"loot": [
+			{
+				"item": "stormcaller_spear",
+				"chance": 1.0
+			},
+			{
+				"item": "pearl",
+				"chance": 1.0
+			}
+		]
+	},
+	{
+		"id": "ash_knight",
+		"name": "Ash Knight",
+		"description": "Armor full of embers where a man should be.",
+		"hp": "6d10+150",
+		"atk": 74,
+		"def": 40,
+		"xp": 200,
+		"attack_name": "cleaves",
+		"tags": [
+			"undead"
+		],
+		"passives": {
+			"resist": {
+				"fire": 0.8,
+				"physical": 0.2,
+				"frost": -0.4,
+				"holy": -0.3
+			},
+			"immune": [
+				"burn",
+				"bleed",
+				"poison"
+			],
+			"counter": 2
+		}
+	},
+	{
+		"id": "cinder_imp",
+		"name": "Cinder Imp",
+		"description": "A cackling coal with wings.",
+		"hp": "4d10+90",
+		"atk": 70,
+		"def": 24,
+		"xp": 120,
+		"attack_name": "spits fire at",
+		"tags": [
+			"demon"
+		],
+		"element": "fire",
+		"passives": {
+			"resist": {
+				"fire": 1.0,
+				"frost": -0.5
+			},
+			"dodge": 0.15,
+			"on_hit": [
+				{
+					"status": "burn",
+					"level": 1,
+					"chance": 0.4
+				}
+			]
+		}
+	},
+	{
+		"id": "elite_mercenary",
+		"name": "Elite Mercenary",
+		"description": "Expensive, disciplined, and paid to kill you.",
+		"hp": "6d10+160",
+		"atk": 68,
+		"def": 38,
+		"xp": 220,
+		"attack_name": "strikes",
+		"parley": true,
+		"gold": "5d10+20",
+		"passives": {
+			"crit": 0.12,
+			"counter": 1,
+			"dodge": 0.08
+		},
+		"specials": [
+			{
+				"name": "Hamstring",
+				"chance": 0.25,
+				"atk_mult": 1.1,
+				"applies": [
+					{
+						"status": "chill",
+						"level": 1,
+						"chance": 0.7
+					}
+				]
+			}
+		],
+		"loot": [
+			{
+				"item": "berserker_torc",
+				"chance": 0.15
+			},
+			{
+				"item": "greater_healing_potion",
+				"chance": 0.4
+			}
+		]
+	},
+	{
+		"id": "cinder_drake",
+		"name": "The Cinder Drake",
+		"description": "A dragon of smoke and slag, nesting in the citadel's heart.",
+		"hp": "8d10+300",
+		"atk": 74,
+		"def": 48,
+		"xp": 800,
+		"attack_name": "breathes fire on",
+		"gold": "10d10+100",
+		"element": "fire",
+		"tags": [
+			"dragon",
+			"boss"
+		],
+		"passives": {
+			"resist": {
+				"fire": 1.0,
+				"frost": -0.5,
+				"physical": 0.15
+			},
+			"immune": [
+				"burn",
+				"stun",
+				"shock",
+				"poison"
+			],
+			"status_resist": 0.25
+		},
+		"specials": [
+			{
+				"name": "Inferno",
+				"chance": 0.25,
+				"atk_mult": 1.25,
+				"applies": [
+					{
+						"status": "burn",
+						"level": 3,
+						"chance": 0.8
+					}
+				]
+			}
+		],
+		"phases": [
+			{
+				"hp_below": 0.6,
+				"text": "The drake takes to the air, wings fanning the flames! (Rage I)",
+				"applies": [
+					{
+						"status": "rage",
+						"level": 1
+					}
+				]
+			},
+			{
+				"hp_below": 0.3,
+				"text": "Molten blood seeps from its wounds. It is desperate now! (Rage III)",
+				"applies": [
+					{
+						"status": "rage",
+						"level": 3
+					}
+				]
+			}
+		],
+		"loot": [
+			{
+				"item": "dragonscale_mail",
+				"chance": 1.0
+			},
+			{
+				"item": "dragonbone_bow",
+				"chance": 0.5
+			},
+			{
+				"item": "drake_scale",
+				"chance": 1.0
+			}
+		]
+	}
+]

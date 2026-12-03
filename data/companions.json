@@ -1,0 +1,55 @@
+[
+	{
+		"id": "sellsword",
+		"name": "Garrick the Sellsword",
+		"description": "A scarred veteran who fights for coin and stays for the company. Counters attacks.",
+		"hp": 120,
+		"atk": 34,
+		"def": 22,
+		"passives": {
+			"counter": 1
+		}
+	},
+	{
+		"id": "ranger",
+		"name": "Lira the Ranger",
+		"description": "A sharp-eyed archer you rescued. Her arrows crit often.",
+		"hp": 90,
+		"atk": 38,
+		"def": 14,
+		"passives": {
+			"crit": 0.2,
+			"dodge": 0.1
+		}
+	},
+	{
+		"id": "wolf_companion",
+		"name": "Ash, the Grey Wolf",
+		"description": "A wolf that decided you were pack. Its bites cause Bleed.",
+		"hp": 100,
+		"atk": 30,
+		"def": 16,
+		"passives": {
+			"on_hit": [
+				{
+					"status": "bleed",
+					"level": 1,
+					"chance": 0.35
+				}
+			],
+			"dodge": 0.08
+		}
+	},
+	{
+		"id": "acolyte",
+		"name": "Brother Edrin",
+		"description": "A wandering acolyte whose blows carry holy fire.",
+		"hp": 85,
+		"atk": 30,
+		"def": 18,
+		"passives": {
+			"element": "holy",
+			"status_resist": 0.2
+		}
+	}
+]

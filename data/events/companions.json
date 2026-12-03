@@ -1,0 +1,193 @@
+[
+	{
+		"id": "mercenary_camp",
+		"title": "The Sellsword's Fire",
+		"text": "A grizzled sellsword sits alone by a fire. \"Garrick. I fight. You pay. Fifty gold and I'm yours till I'm not.\"",
+		"location": "night_camp",
+		"levels": [
+			3,
+			15
+		],
+		"choices": [
+			{
+				"label": "Hire Garrick (50 gold)",
+				"requires": {
+					"gold": 50,
+					"companion": "none"
+				},
+				"outcome": {
+					"text": "He stands, shoulders his shield, and falls in beside you.",
+					"effects": {
+						"gold": -50,
+						"add_companion": "sellsword"
+					}
+				}
+			},
+			{
+				"label": "Talk him down to thirty",
+				"requires": {
+					"gold": 30,
+					"companion": "none"
+				},
+				"check": {
+					"stat": "CHA",
+					"dc": 26
+				},
+				"success": {
+					"text": "\"Fine. You're good company.\"",
+					"effects": {
+						"gold": -30,
+						"add_companion": "sellsword"
+					}
+				},
+				"failure": {
+					"text": "\"Fifty. Not a copper less.\""
+				}
+			},
+			{
+				"label": "Wish him luck",
+				"outcome": {
+					"text": "He nods and goes back to his fire."
+				}
+			}
+		]
+	},
+	{
+		"id": "wounded_ranger",
+		"title": "A Wounded Ranger",
+		"text": "A ranger lies in a thicket, an arrow in her leg, goblins' laughter fading in the distance.",
+		"location": "deep_forest",
+		"levels": [
+			2,
+			10
+		],
+		"once": true,
+		"requires": {
+			"companion": "none"
+		},
+		"choices": [
+			{
+				"label": "Tend her wound",
+				"check": {
+					"stat": "WIS",
+					"dc": 22
+				},
+				"success": {
+					"text": "You clean and bind it. \"Lira. I owe you. Let me watch your back for a while.\"",
+					"effects": {
+						"add_companion": "ranger",
+						"xp": 20
+					}
+				},
+				"failure": {
+					"text": "She thanks you and limps away to find a healer.",
+					"effects": {
+						"xp": 10
+					}
+				}
+			},
+			{
+				"label": "Give her a potion and go",
+				"outcome": {
+					"text": "She drinks it gratefully.",
+					"effects": {
+						"remove_items": [
+							"healing_potion"
+						],
+						"xp": 15
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "stray_wolf",
+		"title": "A Grey Wolf",
+		"text": "A lean grey wolf follows you at a distance for an hour, then sits in the road ahead and stares.",
+		"location": "deep_forest",
+		"levels": [
+			1,
+			10
+		],
+		"once": true,
+		"requires": {
+			"companion": "none"
+		},
+		"choices": [
+			{
+				"label": "Offer it some food",
+				"check": {
+					"stat": "WIS",
+					"dc": 23
+				},
+				"success": {
+					"text": "It eats, then pads to your side. It seems you have a wolf now.",
+					"effects": {
+						"add_companion": "wolf_companion"
+					}
+				},
+				"failure": {
+					"text": "It snaps at your hand and vanishes into the trees.",
+					"effects": {
+						"hp": "-1d4*10"
+					}
+				}
+			},
+			{
+				"label": "Shoo it away",
+				"outcome": {
+					"text": "It slinks off."
+				}
+			}
+		]
+	},
+	{
+		"id": "pilgrim_acolyte",
+		"title": "A Pilgrim Acolyte",
+		"text": "A young acolyte in travel-stained robes is walking the old pilgrim road alone. \"The roads are dangerous for a man of peace. May I walk with you?\"",
+		"location": "forest_road",
+		"levels": [
+			2,
+			14
+		],
+		"choices": [
+			{
+				"label": "Welcome him",
+				"requires": {
+					"companion": "none"
+				},
+				"outcome": {
+					"text": "\"Bless you. I'm Edrin.\" His staff glows faintly.",
+					"effects": {
+						"add_companion": "acolyte"
+					}
+				}
+			},
+			{
+				"label": "Ask him for a blessing",
+				"check": {
+					"stat": "FAI",
+					"dc": 24
+				},
+				"success": {
+					"text": "He prays over you, and warmth fills you.",
+					"effects": {
+						"full_heal": true
+					}
+				},
+				"failure": {
+					"text": "The prayer is kind, if not powerful.",
+					"effects": {
+						"hp": "2d6*10"
+					}
+				}
+			},
+			{
+				"label": "Walk on",
+				"outcome": {
+					"text": "He waves you a peaceful farewell."
+				}
+			}
+		]
+	}
+]

@@ -1,0 +1,148 @@
+[
+	{
+		"id": "crypt_entrance",
+		"title": "The Hill Crypt",
+		"text": "Following the rumor, you find a stone door half-buried in the hillside. Faint light flickers through the cracks.",
+		"location": "crypt",
+		"once": true,
+		"weight": 15,
+		"requires": {
+			"flags": "heard_crypt_rumor"
+		},
+		"choices": [
+			{
+				"label": "Pick the lock",
+				"requires": {
+					"items": "lockpicks"
+				},
+				"check": {
+					"stat": "DEX",
+					"dc": 22
+				},
+				"success": {
+					"text": "Click. The door swings open silently.",
+					"effects": {
+						"xp": 15
+					},
+					"next": "crypt_riddle"
+				},
+				"failure": {
+					"text": "A pick snaps off in the lock. You'll have to force it.",
+					"effects": {
+						"remove_items": [
+							"lockpicks"
+						]
+					},
+					"next": "crypt_riddle"
+				}
+			},
+			{
+				"label": "Force the door",
+				"check": {
+					"stat": "STR",
+					"dc": 23
+				},
+				"success": {
+					"text": "Stone grinds on stone. You're in.",
+					"next": "crypt_riddle"
+				},
+				"failure": {
+					"text": "You strain until something tears, but it moves.",
+					"effects": {
+						"hp": "-1d4*10"
+					},
+					"next": "crypt_riddle"
+				}
+			},
+			{
+				"label": "Some things are better left buried",
+				"outcome": {
+					"text": "You walk away. The light flickers behind you.",
+					"effects": {
+						"clear_flags": [
+							"heard_crypt_rumor"
+						]
+					}
+				}
+			}
+		],
+		"levels": [
+			2,
+			10
+		]
+	},
+	{
+		"id": "crypt_riddle",
+		"title": "The Speaking Skull",
+		"text": "In the central chamber, a skull on a pedestal turns toward you. \"Answer, and take the treasure. Fail, and join me.\"",
+		"location": "crypt",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Answer the riddle",
+				"check": {
+					"stat": "INT",
+					"dc": 24
+				},
+				"success": {
+					"text": "\"...Correct.\" The skull's jaw falls open. A pile of old coins and a silver charm.",
+					"effects": {
+						"xp": 60,
+						"gold": "3d6",
+						"add_items": [
+							"silver_charm"
+						]
+					}
+				},
+				"failure": {
+					"text": "\"Wrong.\" Cold fire washes over you.",
+					"effects": {
+						"hp": "-2d6*10",
+						"xp": 15
+					}
+				}
+			},
+			{
+				"label": "Grab the treasure and run",
+				"check": {
+					"stat": "DEX",
+					"dc": 25
+				},
+				"success": {
+					"text": "You're out the door before the skull finishes screaming.",
+					"effects": {
+						"xp": 30,
+						"gold": "2d6"
+					}
+				},
+				"failure": {
+					"text": "The skull shrieks. Bones in the alcoves clatter upright.",
+					"combat": {
+						"enemies": [
+							"skeleton"
+						],
+						"victory": {
+							"text": "The skeleton collapses. In the silence you scoop up what treasure you can.",
+							"effects": {
+								"gold": "2d6"
+							}
+						},
+						"flee": {
+							"text": "You run, bones clattering behind you, and don't stop until you see daylight."
+						},
+						"flee_dc": 24
+					}
+				}
+			},
+			{
+				"label": "Back away politely",
+				"outcome": {
+					"text": "\"Coward,\" says the skull. It's not wrong.",
+					"effects": {
+						"xp": 5
+					}
+				}
+			}
+		]
+	}
+]

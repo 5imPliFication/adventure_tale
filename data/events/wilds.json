@@ -1,0 +1,746 @@
+[
+	{
+		"id": "mossy_hut",
+		"title": "The Mossy Emporium",
+		"text": "Deep in the forest stands a hut grown from a living tree. A painted sign reads: MAGICKS, CURIOS, NO REFUNDS.",
+		"location": "deep_forest",
+		"weight": 5,
+		"choices": [
+			{
+				"label": "Step inside",
+				"outcome": {
+					"text": "The door creaks open by itself.",
+					"shop": "mossy_emporium"
+				}
+			},
+			{
+				"label": "Leave it be",
+				"outcome": {
+					"text": "Some doors are best left closed."
+				}
+			}
+		],
+		"levels": [
+			3
+		]
+	},
+	{
+		"id": "goblin_mine",
+		"title": "The Goblin Mine",
+		"text": "Lantern light spills from a cave mouth. Inside, goblins in leather helmets hack at the rock and sing badly. These ones look more interested in ore than in you.",
+		"location": "mine",
+		"weight": 7,
+		"choices": [
+			{
+				"label": "Trade with the miners",
+				"outcome": {
+					"text": "A goblin with a ledger waves you over.",
+					"shop": "goblin_miners"
+				}
+			},
+			{
+				"label": "Offer to dig for a share",
+				"check": {
+					"stat": "STR",
+					"dc": 22
+				},
+				"success": {
+					"text": "Hours of hard work. The foreman grudgingly hands over your share.",
+					"effects": {
+						"add_items": [
+							"copper_ore",
+							"copper_ore",
+							"silver_ore"
+						],
+						"hp": -10
+					}
+				},
+				"failure": {
+					"text": "You hit your thumb. Twice. They give you a pity lump.",
+					"effects": {
+						"add_items": [
+							"copper_ore"
+						],
+						"hp": -20
+					}
+				}
+			},
+			{
+				"label": "Pick a fight",
+				"outcome": {
+					"text": "You draw your weapon. The singing stops.",
+					"combat": {
+						"enemies": [
+							"goblin",
+							"goblin",
+							"goblin"
+						],
+						"victory": {
+							"text": "The miners scatter, leaving their haul behind.",
+							"effects": {
+								"add_items": [
+									"silver_ore",
+									"gemstone"
+								]
+							}
+						},
+						"flee": {
+							"text": "You run, and the goblins throw rocks at your back."
+						}
+					}
+				}
+			},
+			{
+				"label": "Leave them to it",
+				"outcome": {
+					"text": "You leave them to their singing."
+				}
+			}
+		],
+		"levels": [
+			2,
+			9
+		]
+	},
+	{
+		"id": "abandoned_mine",
+		"title": "Abandoned Mine",
+		"text": "A collapsed mine shaft. Old tools lie scattered, and the walls glitter faintly.",
+		"location": "mine",
+		"once": true,
+		"choices": [
+			{
+				"label": "Dig at the glittering vein",
+				"check": {
+					"stat": "STR",
+					"dc": 21
+				},
+				"success": {
+					"text": "You chip out good ore.",
+					"effects": {
+						"add_items": [
+							"copper_ore",
+							"silver_ore"
+						]
+					}
+				},
+				"failure": {
+					"text": "Rocks shift. You scramble back with a little ore and a lot of bruises.",
+					"effects": {
+						"add_items": [
+							"copper_ore"
+						],
+						"hp": "-1d4*10"
+					}
+				}
+			},
+			{
+				"label": "Explore deeper",
+				"check": {
+					"stat": "WIS",
+					"dc": 23
+				},
+				"success": {
+					"text": "In a forgotten side tunnel, a gemstone glints in the dust.",
+					"effects": {
+						"add_items": [
+							"gemstone"
+						],
+						"xp": 15
+					}
+				},
+				"failure": {
+					"text": "Webs. Lots of webs. Something skitters toward you.",
+					"combat": {
+						"enemies": [
+							"giant_spider"
+						],
+						"victory": {
+							"text": "The spider curls up and dies. Its silk is worth something."
+						},
+						"flee": {
+							"text": "You run for daylight."
+						}
+					}
+				}
+			},
+			{
+				"label": "Take the old pick and go",
+				"outcome": {
+					"text": "An old goblin pick, still sharp enough.",
+					"effects": {
+						"add_items": [
+							"goblin_pick"
+						]
+					}
+				}
+			}
+		],
+		"levels": [
+			1,
+			6
+		]
+	},
+	{
+		"id": "herb_meadow",
+		"title": "Herb Meadow",
+		"text": "A sunny meadow thick with wildflowers and medicinal herbs.",
+		"location": "deep_forest",
+		"choices": [
+			{
+				"label": "Gather herbs",
+				"check": {
+					"stat": "WIS",
+					"dc": 20
+				},
+				"success": {
+					"text": "You fill a pouch with useful leaves.",
+					"effects": {
+						"add_items": [
+							"herbs",
+							"herbs"
+						]
+					}
+				},
+				"failure": {
+					"text": "Mostly weeds, but you find a few good ones.",
+					"effects": {
+						"add_items": [
+							"herbs"
+						]
+					}
+				}
+			},
+			{
+				"label": "Rest among the flowers",
+				"outcome": {
+					"text": "The scent is soothing.",
+					"effects": {
+						"hp": "1d6*10"
+					}
+				}
+			}
+		],
+		"levels": [
+			1,
+			10
+		]
+	},
+	{
+		"id": "moonlit_glade",
+		"title": "Moonlit Glade",
+		"text": "Night falls in a clearing where pale flowers open toward the moon.",
+		"location": "deep_forest",
+		"weight": 6,
+		"choices": [
+			{
+				"label": "Pick moonpetals carefully",
+				"check": {
+					"stat": "DEX",
+					"dc": 22
+				},
+				"success": {
+					"text": "You gather two perfect blooms.",
+					"effects": {
+						"add_items": [
+							"moonpetal",
+							"moonpetal"
+						]
+					}
+				},
+				"failure": {
+					"text": "They crumble at your clumsy touch. One survives.",
+					"effects": {
+						"add_items": [
+							"moonpetal"
+						]
+					}
+				}
+			},
+			{
+				"label": "Sleep under the moon",
+				"outcome": {
+					"text": "You dream of silver light and wake refreshed.",
+					"effects": {
+						"hp": "2d4*10"
+					}
+				}
+			}
+		],
+		"levels": [
+			2,
+			16
+		]
+	},
+	{
+		"id": "fairy_ring",
+		"title": "Fairy Ring",
+		"text": "A perfect ring of red mushrooms. Tiny lights dance above it, and faint music plays.",
+		"location": "deep_forest",
+		"music": "mystic",
+		"once": true,
+		"choices": [
+			{
+				"label": "Join the dance",
+				"check": {
+					"stat": "CHA",
+					"dc": 23
+				},
+				"success": {
+					"text": "The fairies adore you. One presses a tiny bell into your hand.",
+					"effects": {
+						"add_items": [
+							"fairy_bell"
+						],
+						"xp": 20
+					}
+				},
+				"failure": {
+					"text": "You trip over your own feet. When the music stops, your purse is lighter.",
+					"effects": {
+						"gold": "-1d6"
+					}
+				}
+			},
+			{
+				"label": "Leave an offering (2 gold)",
+				"requires": {
+					"gold": 2
+				},
+				"outcome": {
+					"text": "The lights swirl happily. You feel lucky.",
+					"effects": {
+						"gold": -2,
+						"add_items": [
+							"lucky_foot"
+						]
+					}
+				}
+			},
+			{
+				"label": "Step carefully around it",
+				"outcome": {
+					"text": "Wise. Very wise."
+				}
+			}
+		],
+		"levels": [
+			2,
+			12
+		]
+	},
+	{
+		"id": "fallen_knight",
+		"title": "The Fallen Knight",
+		"text": "A knight in dented armor lies dead beneath an oak, sword still in hand.",
+		"location": "deep_forest",
+		"once": true,
+		"choices": [
+			{
+				"label": "Take his gear",
+				"outcome": {
+					"text": "It feels wrong, but he won't need it.",
+					"effects": {
+						"add_items": [
+							"chain_greaves",
+							"rusty_sword"
+						],
+						"add_traits": [
+							"injured_leg"
+						]
+					}
+				}
+			},
+			{
+				"label": "Give him a proper burial",
+				"check": {
+					"stat": "FAI",
+					"dc": 20
+				},
+				"success": {
+					"text": "You say what words you know. A peace settles over the clearing.",
+					"effects": {
+						"xp": 25,
+						"full_heal": true
+					}
+				},
+				"failure": {
+					"text": "You bury him as best you can.",
+					"effects": {
+						"xp": 15
+					}
+				}
+			},
+			{
+				"label": "Walk on",
+				"outcome": {
+					"text": "You leave him to the crows."
+				}
+			}
+		],
+		"levels": [
+			3,
+			12
+		]
+	},
+	{
+		"id": "treasure_chest",
+		"title": "A Chest in the Ruins",
+		"text": "In a crumbling watchtower sits an iron-bound chest.",
+		"location": "ruins",
+		"choices": [
+			{
+				"label": "Pick the lock",
+				"requires": {
+					"items": "lockpicks"
+				},
+				"check": {
+					"stat": "DEX",
+					"dc": 22
+				},
+				"success": {
+					"text": "Click. Coins and a pretty stone!",
+					"effects": {
+						"gold": "2d8",
+						"add_items": [
+							"gemstone"
+						]
+					}
+				},
+				"failure": {
+					"text": "The lock jams. You force the lid and get a few coins.",
+					"effects": {
+						"gold": "1d6"
+					}
+				}
+			},
+			{
+				"label": "Smash it open",
+				"check": {
+					"stat": "STR",
+					"dc": 23
+				},
+				"success": {
+					"text": "The lid gives. Coins spill out.",
+					"effects": {
+						"gold": "2d8"
+					}
+				},
+				"failure": {
+					"text": "You hurt your shoulder and get a handful of coins.",
+					"effects": {
+						"gold": "1d4",
+						"hp": -20
+					}
+				}
+			},
+			{
+				"label": "Leave it",
+				"outcome": {
+					"text": "Probably trapped anyway."
+				}
+			}
+		],
+		"levels": [
+			1,
+			10
+		]
+	},
+	{
+		"id": "suspicious_chest",
+		"title": "A Suspicious Chest",
+		"text": "An ornate chest sits alone in the middle of the road. Its lid seems to breathe.",
+		"location": "ruins",
+		"weight": 4,
+		"choices": [
+			{
+				"label": "Poke it with a stick first",
+				"check": {
+					"stat": "WIS",
+					"dc": 22
+				},
+				"success": {
+					"text": "It snaps the stick in half. MIMIC! You're ready for it.",
+					"combat": {
+						"enemies": [
+							"mimic"
+						],
+						"victory": {
+							"text": "The mimic shudders and dies. Its gut holds a fortune."
+						},
+						"flee": {
+							"text": "You run, and it doesn't chase you."
+						}
+					}
+				},
+				"failure": {
+					"text": "The chest opens... and opens... and opens. Teeth!",
+					"effects": {
+						"hp": "-1d6*10"
+					},
+					"combat": {
+						"enemies": [
+							"mimic"
+						],
+						"victory": {
+							"text": "The mimic shudders and dies. Its gut holds a fortune."
+						},
+						"flee": {
+							"text": "You run, and it doesn't chase you."
+						}
+					}
+				}
+			},
+			{
+				"label": "Absolutely not",
+				"outcome": {
+					"text": "You walk a wide circle around it."
+				}
+			}
+		],
+		"levels": [
+			3,
+			14
+		]
+	},
+	{
+		"id": "spider_woods",
+		"title": "Webbed Woods",
+		"text": "The trees ahead are draped in thick webs. Something large shifts in the canopy.",
+		"location": "deep_forest",
+		"choices": [
+			{
+				"label": "Fight through",
+				"outcome": {
+					"text": "Two giant spiders drop from above!",
+					"combat": {
+						"enemies": [
+							"giant_spider",
+							"giant_spider"
+						],
+						"victory": {
+							"text": "The spiders lie still. Their silk is worth a lot."
+						},
+						"flee": {
+							"text": "You cut your way out and run."
+						}
+					}
+				}
+			},
+			{
+				"label": "Find a way around",
+				"check": {
+					"stat": "WIS",
+					"dc": 22
+				},
+				"success": {
+					"text": "You find a deer trail that skirts the webs.",
+					"effects": {
+						"xp": 10
+					}
+				},
+				"failure": {
+					"text": "A long detour through the thorns.",
+					"effects": {
+						"hp": -20
+					}
+				}
+			}
+		],
+		"levels": [
+			2,
+			9
+		]
+	},
+	{
+		"id": "hunter_lodge",
+		"title": "Hunter's Lodge",
+		"text": "Smoke curls from a log lodge hung with antlers and drying pelts.",
+		"location": "town",
+		"weight": 7,
+		"choices": [
+			{
+				"label": "Trade with the hunter",
+				"outcome": {
+					"text": "\"Show me what you've got.\"",
+					"shop": "hunter_lodge"
+				}
+			},
+			{
+				"label": "Share their fire",
+				"outcome": {
+					"text": "Venison stew and tall tales.",
+					"effects": {
+						"hp": "1d6*10"
+					}
+				}
+			},
+			{
+				"label": "Move on",
+				"outcome": {
+					"text": "You wave and keep walking."
+				}
+			}
+		],
+		"levels": [
+			1
+		]
+	},
+	{
+		"id": "wandering_minstrel",
+		"title": "The Wandering Minstrel",
+		"text": "A minstrel with a battered lute offers to compose a song of your deeds.",
+		"location": "forest_road",
+		"choices": [
+			{
+				"label": "Pay for a song (3 gold)",
+				"requires": {
+					"gold": 3
+				},
+				"outcome": {
+					"text": "\"The Ballad of {name}\" is terrible and wonderful. You stand a little taller.",
+					"effects": {
+						"gold": -3,
+						"xp": 15,
+						"hp": "1d4*10"
+					}
+				}
+			},
+			{
+				"label": "Sing a verse yourself",
+				"check": {
+					"stat": "CHA",
+					"dc": 22
+				},
+				"success": {
+					"text": "The minstrel is so impressed he pays YOU.",
+					"effects": {
+						"gold": 4,
+						"xp": 10
+					}
+				},
+				"failure": {
+					"text": "The minstrel winces. Politely."
+				}
+			},
+			{
+				"label": "No thanks",
+				"outcome": {
+					"text": "He shrugs and strums on."
+				}
+			}
+		],
+		"levels": [
+			1
+		]
+	},
+	{
+		"id": "stuck_cart",
+		"title": "A Stuck Cart",
+		"text": "A merchant's cart is sunk to the axle in mud. The merchant waves desperately.",
+		"location": "forest_road",
+		"choices": [
+			{
+				"label": "Push it out",
+				"check": {
+					"stat": "STR",
+					"dc": 22
+				},
+				"success": {
+					"text": "With a heave, the cart rolls free. The merchant pays you gratefully.",
+					"effects": {
+						"gold": 8,
+						"xp": 10
+					}
+				},
+				"failure": {
+					"text": "You slip face-first into the mud. Eventually it comes free.",
+					"effects": {
+						"gold": 3,
+						"hp": -10
+					}
+				}
+			},
+			{
+				"label": "Haul it out with your rope",
+				"requires": {
+					"items": "rope"
+				},
+				"outcome": {
+					"text": "Rope, a tree, a little leverage. Easy. \"Bless you!\"",
+					"effects": {
+						"gold": 8,
+						"xp": 10
+					}
+				}
+			},
+			{
+				"label": "Not your problem",
+				"outcome": {
+					"text": "The merchant's curses follow you down the road."
+				}
+			}
+		],
+		"levels": [
+			1,
+			10
+		]
+	},
+	{
+		"id": "old_well",
+		"title": "The Old Well",
+		"text": "An old stone well by an abandoned farmhouse. Something glints at the bottom.",
+		"location": "ruins",
+		"choices": [
+			{
+				"label": "Lower yourself down on your rope",
+				"requires": {
+					"items": "rope"
+				},
+				"outcome": {
+					"text": "Cold water, slimy stones, and a handful of old coins.",
+					"effects": {
+						"add_items": [
+							"old_coin",
+							"old_coin"
+						],
+						"gold": "1d4"
+					}
+				}
+			},
+			{
+				"label": "Toss in a coin and make a wish",
+				"requires": {
+					"gold": 1
+				},
+				"check": {
+					"stat": "FAI",
+					"dc": 22
+				},
+				"success": {
+					"text": "A warm breeze. Your wounds close.",
+					"effects": {
+						"gold": -1,
+						"full_heal": true
+					}
+				},
+				"failure": {
+					"text": "Plink. Nothing happens.",
+					"effects": {
+						"gold": -1
+					}
+				}
+			},
+			{
+				"label": "Leave",
+				"outcome": {
+					"text": "You move on."
+				}
+			}
+		],
+		"levels": [
+			1,
+			12
+		]
+	}
+]

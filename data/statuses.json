@@ -1,0 +1,141 @@
+[
+	{
+		"id": "bleed",
+		"name": "Bleed",
+		"kind": "debuff",
+		"duration": 3,
+		"description": "Loses 4% of max HP per level each round.",
+		"dot_pct": 0.04,
+		"max_level": 3
+	},
+	{
+		"id": "poison",
+		"name": "Poison",
+		"kind": "debuff",
+		"duration": 4,
+		"description": "Loses 3% of max HP per level each round.",
+		"dot_pct": 0.03,
+		"max_level": 3
+	},
+	{
+		"id": "burn",
+		"name": "Burn",
+		"kind": "debuff",
+		"duration": 2,
+		"description": "Loses 6% of max HP per level each round.",
+		"dot_pct": 0.06,
+		"max_level": 3
+	},
+	{
+		"id": "shock",
+		"name": "Shock",
+		"kind": "debuff",
+		"duration": 1,
+		"description": "Stunned: loses the next action.",
+		"skip_turn": true,
+		"max_level": 1
+	},
+	{
+		"id": "stun",
+		"name": "Stun",
+		"kind": "debuff",
+		"duration": 1,
+		"description": "Stunned: loses the next action.",
+		"skip_turn": true,
+		"max_level": 1
+	},
+	{
+		"id": "chill",
+		"name": "Chill",
+		"kind": "debuff",
+		"duration": 2,
+		"description": "ATK −10% and dodge −5% per level.",
+		"atk_pct": -0.1,
+		"passives": {
+			"dodge": -0.05
+		},
+		"max_level": 3
+	},
+	{
+		"id": "weaken",
+		"name": "Weaken",
+		"kind": "debuff",
+		"duration": 3,
+		"description": "ATK −15% per level.",
+		"atk_pct": -0.15,
+		"max_level": 3
+	},
+	{
+		"id": "sunder",
+		"name": "Sunder",
+		"kind": "debuff",
+		"duration": 3,
+		"description": "DEF −15% per level.",
+		"def_pct": -0.15,
+		"max_level": 3
+	},
+	{
+		"id": "rage",
+		"name": "Rage",
+		"kind": "buff",
+		"duration": 3,
+		"description": "ATK +15% per level.",
+		"atk_pct": 0.15,
+		"max_level": 3
+	},
+	{
+		"id": "fortify",
+		"name": "Fortify",
+		"kind": "buff",
+		"duration": 3,
+		"description": "DEF +20% per level.",
+		"def_pct": 0.2,
+		"max_level": 3
+	},
+	{
+		"id": "bless",
+		"name": "Bless",
+		"kind": "buff",
+		"duration": 3,
+		"description": "ATK and DEF +10% per level, +10% status resist per level.",
+		"atk_pct": 0.1,
+		"def_pct": 0.1,
+		"passives": {
+			"status_resist": 0.1
+		},
+		"max_level": 3
+	},
+	{
+		"id": "regen",
+		"name": "Regeneration",
+		"kind": "buff",
+		"duration": 3,
+		"description": "Recovers 5% of max HP per level each round.",
+		"heal_pct": 0.05,
+		"max_level": 3
+	},
+	{
+		"id": "stealth",
+		"name": "Stealth",
+		"kind": "buff",
+		"duration": 2,
+		"description": "Next attack is a guaranteed crit; +30% dodge until you attack.",
+		"consume_on_attack": true,
+		"guaranteed_crit": true,
+		"passives": {
+			"dodge": 0.3
+		},
+		"max_level": 1
+	},
+	{
+		"id": "riposte",
+		"name": "Riposte",
+		"kind": "buff",
+		"duration": 3,
+		"description": "Counter +1 level per level.",
+		"passives": {
+			"counter": 1
+		},
+		"max_level": 2
+	}
+]

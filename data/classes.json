@@ -1,0 +1,151 @@
+[
+	{
+		"id": "fighter",
+		"name": "Fighter",
+		"description": "Hard to kill and harder to argue with. Best with Strength and Endurance; skills cost mana.",
+		"hit_die": 10,
+		"stat_priority": [
+			"STR",
+			"END",
+			"DEX",
+			"WIS",
+			"CHA",
+			"FAI",
+			"MND",
+			"INT"
+		],
+		"proficiencies": [
+			"STR",
+			"END"
+		],
+		"starting_gold": 10,
+		"starting_items": [
+			"longsword",
+			"shield",
+			"chain_shirt",
+			"healing_potion"
+		],
+		"starting_traits": [
+			"battle_hardened"
+		],
+		"combat_actions": [
+			"weapon_attack",
+			"power_strike",
+			"second_wind",
+			"shield_wall"
+		]
+	},
+	{
+		"id": "rogue",
+		"name": "Rogue",
+		"description": "Quick hands, quicker tongue. Daggers and bows scale with Dexterity.",
+		"hit_die": 8,
+		"stat_priority": [
+			"DEX",
+			"INT",
+			"CHA",
+			"END",
+			"WIS",
+			"MND",
+			"STR",
+			"FAI"
+		],
+		"proficiencies": [
+			"DEX",
+			"CHA"
+		],
+		"starting_gold": 15,
+		"starting_items": [
+			"short_sword",
+			"leather_armor",
+			"leather_leggings",
+			"dagger",
+			"lockpicks",
+			"healing_potion"
+		],
+		"starting_traits": [
+			"light_fingers"
+		],
+		"combat_actions": [
+			"weapon_attack",
+			"sneak_attack",
+			"vanish"
+		]
+	},
+	{
+		"id": "wizard",
+		"name": "Wizard",
+		"description": "Fragile but deadly. Spells scale with Intelligence and burn Mind-powered mana.",
+		"hit_die": 8,
+		"stat_priority": [
+			"INT",
+			"MND",
+			"END",
+			"DEX",
+			"WIS",
+			"CHA",
+			"FAI",
+			"STR"
+		],
+		"proficiencies": [
+			"INT",
+			"MND"
+		],
+		"starting_gold": 12,
+		"starting_items": [
+			"quarterstaff",
+			"mage_robes",
+			"spellbook",
+			"healing_potion",
+			"mana_draught"
+		],
+		"starting_traits": [
+			"arcane_mind"
+		],
+		"combat_actions": [
+			"fire_bolt",
+			"fireball",
+			"magic_missile",
+			"weapon_attack",
+			"frost_nova"
+		]
+	},
+	{
+		"id": "cleric",
+		"name": "Cleric",
+		"description": "A servant of the old gods. Holy weapons and prayers scale with Faith.",
+		"hit_die": 8,
+		"stat_priority": [
+			"FAI",
+			"END",
+			"WIS",
+			"STR",
+			"MND",
+			"CHA",
+			"DEX",
+			"INT"
+		],
+		"proficiencies": [
+			"FAI",
+			"WIS"
+		],
+		"starting_gold": 10,
+		"starting_items": [
+			"blessed_mace",
+			"shield",
+			"chain_shirt",
+			"holy_symbol",
+			"healing_potion"
+		],
+		"starting_traits": [
+			"faithful"
+		],
+		"combat_actions": [
+			"weapon_attack",
+			"sacred_flame",
+			"cure_wounds",
+			"smite",
+			"bless"
+		]
+	}
+]

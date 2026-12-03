@@ -1,0 +1,296 @@
+{
+	"abilities": [
+		"STR",
+		"DEX",
+		"END",
+		"INT",
+		"WIS",
+		"CHA",
+		"FAI",
+		"MND"
+	],
+	"ability_names": {
+		"STR": "Strength",
+		"DEX": "Dexterity",
+		"END": "Endurance",
+		"INT": "Intelligence",
+		"WIS": "Wisdom",
+		"CHA": "Charisma",
+		"FAI": "Faith",
+		"MND": "Mind"
+	},
+	"ability_min": 1,
+	"ability_max": 30,
+	"standard_array": [
+		15,
+		14,
+		13,
+		12,
+		11,
+		10,
+		9,
+		8
+	],
+	"xp_thresholds": [
+		0,
+		100,
+		250,
+		450,
+		700,
+		1000,
+		1400,
+		1900,
+		2500,
+		3200,
+		4000,
+		5000,
+		6200,
+		7600,
+		9200,
+		11000,
+		13000,
+		15200,
+		17600,
+		20200
+	],
+	"proficiency_by_level": [
+		2,
+		2,
+		2,
+		2,
+		3,
+		3,
+		3,
+		3,
+		4,
+		4,
+		4,
+		4,
+		5,
+		5,
+		5,
+		5,
+		6,
+		6,
+		6,
+		6
+	],
+	"natural_20_auto_success": true,
+	"natural_1_auto_fail": true,
+	"default_event_weight": 10,
+	"recent_event_memory": 5,
+	"default_name": "Adventurer",
+	"start_event": "road_begins",
+	"fallback_event": "quiet_road",
+	"hall_of_heroes_size": 50,
+	"end_reasons": {
+		"died": "Fell on the road",
+		"retired": "Retired to a quiet life",
+		"legend": "Passed into legend"
+	},
+	"flee_dc": 22,
+	"defeat_text": "You fall, and do not get up.",
+	"level_one_hp_bonus": 4,
+	"combat": {
+		"base_defense": 5,
+		"defense_scaling": {
+			"END": 0.6,
+			"WIS": 0.4
+		},
+		"atk_per_level": 2,
+		"min_damage": 1,
+		"perfect_roll": 20,
+		"fumble_roll": 1,
+		"roll_multipliers": [
+			0.5,
+			0.6,
+			0.68,
+			0.75,
+			0.8,
+			0.85,
+			0.9,
+			0.94,
+			0.97,
+			1.0,
+			1.03,
+			1.06,
+			1.1,
+			1.14,
+			1.18,
+			1.23,
+			1.28,
+			1.34,
+			1.42,
+			1.5
+		],
+		"unarmed": {
+			"name": "Fists",
+			"power": 5,
+			"scaling": {
+				"STR": 0.5
+			}
+		},
+		"attack_scaling": {
+			"STR": 0.25,
+			"DEX": 0.25,
+			"INT": 0.25,
+			"FAI": 0.25
+		},
+		"crit_mult": 1.5,
+		"counter": {
+			"chance_per_level": 0.15,
+			"base_power": 0.4,
+			"power_per_level": 0.2
+		},
+		"overtime": {
+			"start_round": 6,
+			"per_round": 0.2
+		}
+	},
+	"hp_stat": "END",
+	"hp_scale": 10,
+	"mana": {
+		"stat": "MND",
+		"base": 10,
+		"per_point": 2,
+		"per_level": 5,
+		"regen_per_turn": 5
+	},
+	"leveling": {
+		"points_per_level": 5,
+		"starting_points": 3
+	},
+	"charisma": {
+		"stat": "CHA",
+		"per_point": 0.02,
+		"max_discount": 0.3,
+		"max_penalty": 0.2
+	},
+	"parley_dc": 24,
+	"parley_text": "Words win where steel would not. They let you pass.",
+	"ability_descriptions": {
+		"STR": "Aggressive. Heavy weapons scale with it; adds to all attacks.",
+		"DEX": "Aggressive. Daggers, rapiers, and bows scale with it; adds to all attacks; +0.5% crit and +0.4% dodge per point above 10.",
+		"END": "Defensive. Max HP and DEF.",
+		"INT": "Aggressive. Arcane spells scale with it; adds to all attacks.",
+		"WIS": "Defensive. Adds to DEF; +1% status resistance per point above 10; perception and insight checks.",
+		"CHA": "Social. Better shop prices, talking enemies down, and quick event options.",
+		"FAI": "Aggressive. Holy weapons and prayers scale with it; adds to all attacks.",
+		"MND": "Mana pool for skills and spells."
+	},
+	"enemy_scaling": {
+		"hp_per_level": 0.1,
+		"atk_per_level": 0.06,
+		"def_per_level": 0.06
+	},
+	"check_uses_score": true,
+	"min_events_per_level": 8,
+	"stat_passives": {
+		"DEX": {
+			"crit": 0.005,
+			"dodge": 0.004
+		},
+		"WIS": {
+			"status_resist": 0.01
+		}
+	},
+	"passive_caps": {
+		"crit": 0.75,
+		"dodge": 0.5,
+		"status_resist": 0.75
+	},
+	"companion_target_chance": 0.3,
+	"companion_regen_pct": 0.1,
+	"companion_scaling": {
+		"per_level": 0.1
+	},
+	"difficulties": {
+		"easy": {
+			"name": "Story",
+			"description": "Weaker enemies, more gold and XP.",
+			"enemy_hp": 0.8,
+			"enemy_atk": 0.85,
+			"gold": 1.25,
+			"xp": 1.2
+		},
+		"normal": {
+			"name": "Adventurer",
+			"description": "The intended experience.",
+			"enemy_hp": 1.0,
+			"enemy_atk": 1.0,
+			"gold": 1.0,
+			"xp": 1.0
+		},
+		"hard": {
+			"name": "Legend",
+			"description": "Tougher enemies, leaner rewards.",
+			"enemy_hp": 1.25,
+			"enemy_atk": 1.15,
+			"gold": 0.85,
+			"xp": 1.0
+		}
+	},
+	"locations": {
+		"forest_road": {
+			"name": "Forest road",
+			"music": "road"
+		},
+		"deep_forest": {
+			"name": "Deep forest",
+			"music": "road"
+		},
+		"night_camp": {
+			"name": "Night camp",
+			"music": "road"
+		},
+		"river": {
+			"name": "River crossing",
+			"music": "road"
+		},
+		"town": {
+			"name": "Town",
+			"music": "town"
+		},
+		"ruins": {
+			"name": "Ruins",
+			"music": "road"
+		},
+		"mine": {
+			"name": "Mine",
+			"music": "dungeon"
+		},
+		"crypt": {
+			"name": "Crypt",
+			"music": "dungeon"
+		},
+		"trial_dungeon": {
+			"name": "The All-Knower's dungeon",
+			"music": "dungeon"
+		},
+		"flooded_temple": {
+			"name": "Flooded temple",
+			"music": "temple"
+		},
+		"highlands": {
+			"name": "Highlands",
+			"music": "road"
+		},
+		"ashen_lands": {
+			"name": "Ashen lands",
+			"music": "ashen"
+		}
+	},
+	"music": {
+		"title": "title",
+		"event": "road",
+		"shop": "town",
+		"combat": "battle",
+		"boss": "boss",
+		"end": "end",
+		"_notes": "Track ids map to res://assets/music/<id>.ogg. Locations pick their own track; an event's \"music\" key overrides it."
+	},
+	"repeat_decay": {
+		"per_view": 0.8,
+		"floor": 0.25
+	}
+}

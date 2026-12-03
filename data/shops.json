@@ -1,0 +1,273 @@
+[
+	{
+		"id": "millbrook_market",
+		"name": "Millbrook Market",
+		"greeting": "Stalls of bread, steel, and gossip. \"Fair prices, friend!\"",
+		"buy_multiplier": 1.0,
+		"sell_multiplier": 0.5,
+		"buys": [
+			"all"
+		],
+		"stock": [
+			"healing_potion",
+			"mana_draught",
+			"rope",
+			"short_sword",
+			"mace",
+			"longsword",
+			{
+				"item": "battle_axe",
+				"levels": [
+					4
+				]
+			},
+			"shield",
+			"leather_armor",
+			"chain_shirt",
+			"leather_leggings",
+			"copper_ring",
+			{
+				"item": "breastplate",
+				"count": 1,
+				"levels": [
+					5
+				]
+			},
+			{
+				"item": "greataxe",
+				"count": 1,
+				"levels": [
+					6
+				]
+			},
+			{
+				"item": "claymore",
+				"count": 1,
+				"levels": [
+					8
+				]
+			},
+			"antidote",
+			{
+				"item": "tower_shield",
+				"count": 1,
+				"levels": [
+					7
+				]
+			},
+			{
+				"item": "plate_armor",
+				"count": 1,
+				"levels": [
+					12
+				]
+			}
+		]
+	},
+	{
+		"id": "traveling_merchant",
+		"name": "Traveling Merchant",
+		"greeting": "\"Potions! Rope! Trinkets! Everything a hero needs!\"",
+		"buy_multiplier": 1.2,
+		"sell_multiplier": 0.4,
+		"buys": [
+			"all"
+		],
+		"stock": [
+			"healing_potion",
+			"rope",
+			"dagger",
+			"lucky_foot",
+			{
+				"item": "silver_charm",
+				"count": 1
+			},
+			{
+				"item": "greater_healing_potion",
+				"count": 1
+			}
+		]
+	},
+	{
+		"id": "mossy_emporium",
+		"name": "The Mossy Emporium",
+		"greeting": "A hunched woman with moss in her hair peers at you. \"Magic, dearie? Only buying magic, herbs, and pretty stones.\"",
+		"buy_multiplier": 1.0,
+		"sell_multiplier": 0.7,
+		"buys": [
+			"magic",
+			"herb",
+			"gem",
+			"silk"
+		],
+		"stock": [
+			"greater_healing_potion",
+			"mana_draught",
+			"oak_wand",
+			"fairy_bell",
+			"mage_robes",
+			"ring_of_protection",
+			{
+				"item": "ring_of_might",
+				"count": 1,
+				"levels": [
+					5
+				]
+			},
+			{
+				"item": "elven_rapier",
+				"count": 1,
+				"levels": [
+					7
+				]
+			},
+			{
+				"item": "ember_staff",
+				"count": 1,
+				"levels": [
+					5
+				]
+			},
+			{
+				"item": "storm_staff",
+				"count": 1,
+				"levels": [
+					9
+				]
+			},
+			{
+				"item": "amulet_of_warding",
+				"count": 1,
+				"levels": [
+					6
+				]
+			}
+		],
+		"music": "mystic"
+	},
+	{
+		"id": "goblin_miners",
+		"name": "Goblin Miners' Trade",
+		"greeting": "\"Shinies! You got shinies? We pay good for ore and gems. Not good. But we pay.\"",
+		"buy_multiplier": 0.8,
+		"sell_multiplier": 0.8,
+		"buys": [
+			"ore",
+			"gem",
+			"junk",
+			"tool"
+		],
+		"stock": [
+			"goblin_brew",
+			"goblin_pick",
+			"copper_ring",
+			"leather_leggings",
+			{
+				"item": "chain_greaves",
+				"count": 1
+			}
+		]
+	},
+	{
+		"id": "hunter_lodge",
+		"name": "Hunter's Lodge",
+		"greeting": "A grizzled hunter looks up from a half-skinned deer. \"Pelts, herbs, silk. I'll take 'em. Got leathers if you need 'em.\"",
+		"buy_multiplier": 1.0,
+		"sell_multiplier": 0.9,
+		"buys": [
+			"pelt",
+			"herb",
+			"silk"
+		],
+		"stock": [
+			"shortbow",
+			"leather_armor",
+			"leather_leggings",
+			"rope",
+			"dagger",
+			"healing_potion",
+			{
+				"item": "longbow",
+				"count": 1,
+				"levels": [
+					6
+				]
+			},
+			{
+				"item": "venom_dagger",
+				"count": 1,
+				"levels": [
+					5
+				]
+			}
+		]
+	},
+	{
+		"id": "temple_relics",
+		"name": "Temple of the Dawn",
+		"greeting": "A soft-spoken acolyte bows. \"Relics and blessings, for those who walk in the light. We also gladly take holy relics off your hands.\"",
+		"buy_multiplier": 1.0,
+		"sell_multiplier": 0.8,
+		"buys": [
+			"holy"
+		],
+		"stock": [
+			"holy_symbol",
+			"prayer_beads",
+			"priest_vestments",
+			"blessed_mace",
+			"healing_potion",
+			"mana_draught",
+			{
+				"item": "sunblade",
+				"count": 1,
+				"levels": [
+					9
+				]
+			}
+		]
+	},
+	{
+		"id": "caravan",
+		"name": "The Painted Caravan",
+		"greeting": "\"Wares from six kingdoms, friend. Steel, silk, and stranger things.\"",
+		"buy_multiplier": 1.15,
+		"sell_multiplier": 0.6,
+		"buys": [
+			"all"
+		],
+		"stock": [
+			"greater_healing_potion",
+			"mana_draught",
+			"antidote",
+			"chain_greaves",
+			"berserker_torc",
+			"ring_of_storms",
+			{
+				"item": "thunder_hammer",
+				"count": 1,
+				"levels": [
+					9
+				]
+			},
+			{
+				"item": "frost_brand",
+				"count": 1,
+				"levels": [
+					12
+				]
+			},
+			{
+				"item": "plate_armor",
+				"count": 1,
+				"levels": [
+					12
+				]
+			},
+			{
+				"item": "amulet_of_warding",
+				"count": 1
+			}
+		]
+	}
+]

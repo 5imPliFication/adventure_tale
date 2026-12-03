@@ -1,0 +1,249 @@
+[
+	{
+		"id": "hidden_ruins",
+		"title": "The Hidden Stair",
+		"text": "Behind a curtain of ivy you find a stair cut into the hillside, spiraling down into the dark. Above the doorway, an eye is carved into the stone. It blinks.",
+		"location": "ruins",
+		"weight": 3,
+		"choices": [
+			{
+				"label": "Descend to the All-Knower",
+				"requires": {
+					"flags": "allknower_passed"
+				},
+				"outcome": {
+					"text": "The eye remembers you. The stair leads you straight down.",
+					"next": "allknower_chamber"
+				}
+			},
+			{
+				"label": "Descend into the dark",
+				"requires": {
+					"no_flags": "allknower_passed"
+				},
+				"outcome": {
+					"text": "Cold air rises to meet you. Somewhere below, something is waiting.",
+					"next": "trial_gate"
+				}
+			},
+			{
+				"label": "Leave it alone",
+				"outcome": {
+					"text": "Some doors are better left unopened. The eye watches you go."
+				}
+			}
+		],
+		"levels": [
+			8
+		]
+	},
+	{
+		"id": "trial_gate",
+		"title": "The Voice Below",
+		"text": "At the bottom of the stair, a voice fills your skull: \"I know all things, little {class}, save one: what you are worth. Survive my guardians, and I will teach you.\" Two shapes peel away from the walls.",
+		"location": "trial_dungeon",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Accept the test",
+				"outcome": {
+					"text": "Steel and shadow meet.",
+					"combat": {
+						"enemies": [
+							"shadow_wraith",
+							"shadow_wraith"
+						],
+						"victory": {
+							"text": "The wraiths unravel into smoke. A door grinds open ahead.",
+							"next": "trial_spring"
+						},
+						"flee": {
+							"text": "You scramble back up the stair. The voice laughs softly. The test is failed, for now."
+						}
+					}
+				}
+			},
+			{
+				"label": "Turn back",
+				"outcome": {
+					"text": "\"Another time, then,\" says the voice."
+				}
+			}
+		]
+	},
+	{
+		"id": "trial_spring",
+		"title": "The Silver Spring",
+		"text": "A spring of silver water bubbles in a quiet chamber. Beyond it, something huge shifts in the dark.",
+		"location": "trial_dungeon",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Drink deeply",
+				"outcome": {
+					"text": "The water is cold and bright. Your wounds close and your mind clears.",
+					"effects": {
+						"hp": "4d10*5+60",
+						"mana": 30
+					},
+					"next": "trial_golem"
+				}
+			},
+			{
+				"label": "Press on",
+				"outcome": {
+					"text": "You steel yourself and walk past the spring.",
+					"next": "trial_golem"
+				}
+			}
+		]
+	},
+	{
+		"id": "trial_golem",
+		"title": "The Stone Guardian",
+		"text": "A golem of carved granite unfolds from the wall, filling the corridor.",
+		"location": "trial_dungeon",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Fight",
+				"outcome": {
+					"text": "It lifts a fist like a boulder.",
+					"combat": {
+						"enemies": [
+							"stone_golem"
+						],
+						"victory": {
+							"text": "The golem crumbles into rubble. One last door remains.",
+							"next": "trial_rest"
+						},
+						"flee": {
+							"text": "You squeeze back through the corridor and flee to the surface. The test is failed, for now.",
+							"effects": {
+								"hp": "-1d6*10"
+							}
+						}
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "trial_rest",
+		"title": "A Moment's Breath",
+		"text": "Before the last door, a small alcove holds a guttering candle and a stone bench.",
+		"location": "trial_dungeon",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Rest and gather yourself",
+				"outcome": {
+					"text": "You breathe, bandage what you can, and pray it's enough.",
+					"effects": {
+						"hp": "3d10*5+40",
+						"mana": 20
+					},
+					"next": "trial_warden"
+				}
+			},
+			{
+				"label": "Go straight in",
+				"outcome": {
+					"text": "No time to waste.",
+					"next": "trial_warden"
+				}
+			}
+		]
+	},
+	{
+		"id": "trial_warden",
+		"title": "The Warden",
+		"text": "The final chamber. An armored giant rises from a throne of bones, an eye carved into its helm. It does not speak. It raises its blade.",
+		"location": "trial_dungeon",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Face the Warden",
+				"outcome": {
+					"text": "This is the test.",
+					"combat": {
+						"enemies": [
+							"the_warden"
+						],
+						"victory": {
+							"text": "The Warden kneels, then falls. The far wall dissolves into light, and a voice says: \"Now I know what you are worth.\"",
+							"effects": {
+								"set_flags": [
+									"allknower_passed"
+								]
+							},
+							"next": "allknower_chamber"
+						},
+						"flee": {
+							"text": "You run, and the Warden does not follow. The test is failed, for now."
+						}
+					}
+				}
+			}
+		]
+	},
+	{
+		"id": "allknower_chamber",
+		"title": "The All-Knower",
+		"text": "A figure of a thousand eyes floats in a sphere of light. Every eye turns toward you. \"Ask, and I shall teach. My lessons are not free: seven of your hard-won insights for one gift. What I give is my choice, not yours.\"",
+		"location": "trial_dungeon",
+		"music": "mystic",
+		"chain_only": true,
+		"choices": [
+			{
+				"label": "Offer 7 skill points for a gift",
+				"requires": {
+					"skill_points": 7
+				},
+				"outcome": {
+					"text": "A thousand eyes close. When they open, something in you has changed.",
+					"effects": {
+						"skill_points": -7,
+						"random_trait": [
+							"giants_blood",
+							"iron_skin",
+							"arcane_conduit",
+							"titans_vigor",
+							"fate_touched",
+							"silver_tongue",
+							"hawk_eye",
+							"saints_grace",
+							"unbreakable"
+						]
+					},
+					"next": "allknower_chamber"
+				}
+			},
+			{
+				"label": "Ask about the world",
+				"check": {
+					"stat": "INT",
+					"dc": 23
+				},
+				"success": {
+					"text": "He tells you secrets of the land. You feel wiser for it.",
+					"effects": {
+						"xp": 80
+					}
+				},
+				"failure": {
+					"text": "The answer is too vast for your mind. Your head aches.",
+					"effects": {
+						"hp": "-1d6*10"
+					}
+				}
+			},
+			{
+				"label": "Take your leave",
+				"outcome": {
+					"text": "\"Return when you have more to offer,\" the eyes whisper."
+				}
+			}
+		]
+	}
+]

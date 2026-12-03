@@ -1,0 +1,1189 @@
+[
+	{
+		"id": "dagger",
+		"name": "Dagger",
+		"description": "Quick and light. Scales with DEX.",
+		"value": 4,
+		"tags": [
+			"weapon"
+		],
+		"slot": "hand",
+		"power": 12,
+		"scaling": {
+			"DEX": 1.0
+		},
+		"requires": {
+			"DEX": 9
+		},
+		"check_bonus": {
+			"DEX": 1
+		},
+		"passives": {
+			"crit": 0.05,
+			"on_hit": [
+				{
+					"status": "bleed",
+					"level": 1,
+					"chance": 0.25
+				}
+			]
+		}
+	},
+	{
+		"id": "short_sword",
+		"name": "Short Sword",
+		"description": "A balanced blade for quick hands.",
+		"value": 12,
+		"tags": [
+			"weapon"
+		],
+		"slot": "hand",
+		"power": 18,
+		"scaling": {
+			"STR": 0.4,
+			"DEX": 0.7
+		},
+		"requires": {
+			"DEX": 10
+		},
+		"passives": {
+			"crit": 0.03
+		}
+	},
+	{
+		"id": "elven_rapier",
+		"name": "Elven Rapier",
+		"description": "Impossibly light and wickedly fast.",
+		"value": 70,
+		"tags": [
+			"weapon",
+			"magic"
+		],
+		"slot": "hand",
+		"power": 26,
+		"scaling": {
+			"DEX": 1.3
+		},
+		"requires": {
+			"DEX": 14
+		},
+		"passives": {
+			"crit": 0.12,
+			"on_hit": [
+				{
+					"status": "bleed",
+					"level": 1,
+					"chance": 0.2
+				}
+			]
+		}
+	},
+	{
+		"id": "shortbow",
+		"name": "Shortbow",
+		"description": "A hunter's bow. Scales with DEX.",
+		"value": 20,
+		"tags": [
+			"weapon"
+		],
+		"slot": "two_hands",
+		"power": 22,
+		"scaling": {
+			"DEX": 1.0
+		},
+		"requires": {
+			"DEX": 12
+		},
+		"passives": {
+			"crit": 0.1,
+			"dodge": 0.05
+		},
+		"icon": "res://assets/short_bow.png"
+	},
+	{
+		"id": "longbow",
+		"name": "Longbow",
+		"description": "Tall yew bow that hits like a hammer at range.",
+		"value": 55,
+		"tags": [
+			"weapon"
+		],
+		"slot": "two_hands",
+		"power": 30,
+		"scaling": {
+			"DEX": 1.3
+		},
+		"requires": {
+			"DEX": 15
+		},
+		"passives": {
+			"crit": 0.15,
+			"dodge": 0.07
+		},
+		"icon": "res://assets/long_bow.png"
+	},
+	{
+		"id": "rusty_sword",
+		"name": "Rusty Sword",
+		"description": "Pitted, but it still has an edge.",
+		"value": 3,
+		"tags": [
+			"weapon",
+			"junk"
+		],
+		"slot": "hand",
+		"power": 14,
+		"scaling": {
+			"STR": 0.8
+		},
+		"requires": {
+			"STR": 9
+		}
+	},
+	{
+		"id": "goblin_pick",
+		"name": "Goblin Pick",
+		"description": "A mining pick that doubles as a weapon.",
+		"value": 5,
+		"tags": [
+			"weapon",
+			"tool"
+		],
+		"slot": "hand",
+		"power": 16,
+		"scaling": {
+			"STR": 0.8
+		},
+		"requires": {
+			"STR": 10
+		},
+		"passives": {
+			"on_hit": [
+				{
+					"status": "sunder",
+					"level": 1,
+					"chance": 0.15
+				}
+			]
+		}
+	},
+	{
+		"id": "mace",
+		"name": "Mace",
+		"description": "A flanged iron head on a stout haft.",
+		"value": 8,
+		"tags": [
+			"weapon"
+		],
+		"slot": "hand",
+		"power": 18,
+		"scaling": {
+			"STR": 0.9
+		},
+		"requires": {
+			"STR": 11
+		},
+		"passives": {
+			"on_hit": [
+				{
+					"status": "stun",
+					"level": 1,
+					"chance": 0.08
+				}
+			]
+		}
+	},
+	{
+		"id": "longsword",
+		"name": "Longsword",
+		"description": "A knight's blade.",
+		"value": 20,
+		"tags": [
+			"weapon"
+		],
+		"slot": "hand",
+		"power": 22,
+		"scaling": {
+			"STR": 1.0
+		},
+		"requires": {
+			"STR": 12
+		},
+		"passives": {
+			"counter": 1
+		}
+	},
+	{
+		"id": "battle_axe",
+		"name": "Battle Axe",
+		"description": "A heavy, bearded axe for one strong arm.",
+		"value": 35,
+		"tags": [
+			"weapon"
+		],
+		"slot": "hand",
+		"power": 26,
+		"scaling": {
+			"STR": 1.1
+		},
+		"requires": {
+			"STR": 14
+		},
+		"passives": {
+			"on_hit": [
+				{
+					"status": "bleed",
+					"level": 1,
+					"chance": 0.2
+				}
+			]
+		}
+	},
+	{
+		"id": "greataxe",
+		"name": "Greataxe",
+		"description": "A huge, two-handed axe.",
+		"value": 45,
+		"tags": [
+			"weapon"
+		],
+		"slot": "two_hands",
+		"power": 34,
+		"scaling": {
+			"STR": 1.2
+		},
+		"requires": {
+			"STR": 15
+		},
+		"passives": {
+			"on_hit": [
+				{
+					"status": "bleed",
+					"level": 2,
+					"chance": 0.25
+				}
+			]
+		}
+	},
+	{
+		"id": "claymore",
+		"name": "Claymore",
+		"description": "A massive two-handed sword. Only the strongest can swing it.",
+		"value": 70,
+		"tags": [
+			"weapon"
+		],
+		"slot": "two_hands",
+		"power": 38,
+		"scaling": {
+			"STR": 1.4
+		},
+		"requires": {
+			"STR": 16
+		},
+		"passives": {
+			"counter": 1,
+			"on_hit": [
+				{
+					"status": "sunder",
+					"level": 1,
+					"chance": 0.25
+				}
+			]
+		}
+	},
+	{
+		"id": "blessed_mace",
+		"name": "Blessed Mace",
+		"description": "A temple mace etched with prayers. Scales with Faith.",
+		"value": 30,
+		"tags": [
+			"weapon",
+			"holy"
+		],
+		"slot": "hand",
+		"power": 18,
+		"scaling": {
+			"STR": 0.4,
+			"FAI": 0.9
+		},
+		"requires": {
+			"FAI": 12
+		},
+		"passives": {
+			"element": "holy",
+			"on_hit": [
+				{
+					"status": "stun",
+					"level": 1,
+					"chance": 0.08
+				}
+			]
+		}
+	},
+	{
+		"id": "sunblade",
+		"name": "Sunblade",
+		"description": "A sword that glows with holy light.",
+		"value": 90,
+		"tags": [
+			"weapon",
+			"holy",
+			"magic"
+		],
+		"slot": "hand",
+		"power": 26,
+		"scaling": {
+			"STR": 0.5,
+			"FAI": 1.2
+		},
+		"requires": {
+			"STR": 11,
+			"FAI": 15
+		},
+		"passives": {
+			"element": "holy",
+			"on_hit": [
+				{
+					"status": "burn",
+					"level": 1,
+					"chance": 0.2
+				}
+			]
+		}
+	},
+	{
+		"id": "quarterstaff",
+		"name": "Quarterstaff",
+		"description": "Six feet of seasoned oak. Channels a little magic.",
+		"value": 4,
+		"tags": [
+			"weapon"
+		],
+		"slot": "two_hands",
+		"power": 12,
+		"scaling": {
+			"STR": 0.5
+		},
+		"requires": {},
+		"magic": 4,
+		"passives": {
+			"status_resist": 0.05
+		}
+	},
+	{
+		"id": "oak_wand",
+		"name": "Oak Wand",
+		"description": "A wand of living oak. Off-hand focus for spells.",
+		"value": 40,
+		"tags": [
+			"magic"
+		],
+		"slot": "hand",
+		"magic": 8,
+		"requires": {
+			"INT": 12
+		},
+		"passives": {
+			"crit": 0.05
+		}
+	},
+	{
+		"id": "shield",
+		"name": "Shield",
+		"description": "Wood and iron.",
+		"value": 10,
+		"tags": [
+			"armor"
+		],
+		"slot": "hand",
+		"requires": {
+			"STR": 10
+		},
+		"def": 8,
+		"passives": {
+			"resist": {
+				"physical": 0.05
+			},
+			"counter": 1
+		}
+	},
+	{
+		"id": "leather_armor",
+		"name": "Leather Armor",
+		"description": "Boiled leather.",
+		"value": 10,
+		"tags": [
+			"armor"
+		],
+		"slot": "torso",
+		"def": 6,
+		"passives": {
+			"dodge": 0.03
+		}
+	},
+	{
+		"id": "chain_shirt",
+		"name": "Chain Shirt",
+		"description": "Riveted rings under your tunic. Blocks 10–15% of physical damage, but hampers spellcasting.",
+		"value": 40,
+		"tags": [
+			"armor"
+		],
+		"slot": "torso",
+		"requires": {
+			"STR": 11
+		},
+		"def": 14,
+		"passives": {
+			"resist": {
+				"physical": 0.1
+			}
+		},
+		"magic": -3
+	},
+	{
+		"id": "breastplate",
+		"name": "Breastplate",
+		"description": "Polished steel. Heavy, and worth it. Blocks 10–15% of physical damage, but hampers spellcasting.",
+		"value": 90,
+		"tags": [
+			"armor"
+		],
+		"slot": "torso",
+		"requires": {
+			"STR": 13
+		},
+		"def": 20,
+		"passives": {
+			"resist": {
+				"physical": 0.15
+			}
+		},
+		"magic": -5
+	},
+	{
+		"id": "mage_robes",
+		"name": "Mage Robes",
+		"description": "Embroidered with faint warding runes.",
+		"value": 20,
+		"tags": [
+			"armor",
+			"magic"
+		],
+		"slot": "torso",
+		"magic": 3,
+		"def": 8,
+		"passives": {
+			"resist": {
+				"arcane": 0.1
+			}
+		}
+	},
+	{
+		"id": "priest_vestments",
+		"name": "Priest's Vestments",
+		"description": "White and gold, stitched with prayers.",
+		"value": 35,
+		"tags": [
+			"armor",
+			"holy"
+		],
+		"slot": "torso",
+		"magic": 4,
+		"requires": {
+			"FAI": 12
+		},
+		"def": 8,
+		"passives": {
+			"resist": {
+				"holy": 0.1
+			},
+			"status_resist": 0.05
+		}
+	},
+	{
+		"id": "leather_leggings",
+		"name": "Leather Leggings",
+		"description": "Sturdy riding leathers.",
+		"value": 8,
+		"tags": [
+			"armor"
+		],
+		"slot": "legs",
+		"def": 4,
+		"passives": {
+			"dodge": 0.02
+		}
+	},
+	{
+		"id": "chain_greaves",
+		"name": "Chain Greaves",
+		"description": "Mail for the legs.",
+		"value": 30,
+		"tags": [
+			"armor"
+		],
+		"slot": "legs",
+		"requires": {
+			"STR": 11
+		},
+		"def": 8,
+		"passives": {
+			"resist": {
+				"physical": 0.05
+			}
+		},
+		"magic": -1
+	},
+	{
+		"id": "silver_charm",
+		"name": "Silver Charm",
+		"description": "Strangers seem to trust whoever wears it. Advantage on CHA checks.",
+		"value": 25,
+		"tags": [
+			"jewelry",
+			"magic"
+		],
+		"slot": "accessory",
+		"advantage": [
+			"CHA"
+		]
+	},
+	{
+		"id": "ring_of_protection",
+		"name": "Ring of Protection",
+		"description": "A plain band that hums faintly.",
+		"value": 60,
+		"tags": [
+			"jewelry",
+			"magic"
+		],
+		"slot": "accessory",
+		"def": 4,
+		"passives": {
+			"status_resist": 0.1
+		}
+	},
+	{
+		"id": "ring_of_might",
+		"name": "Ring of Might",
+		"description": "Your grip tightens when you wear it.",
+		"value": 60,
+		"tags": [
+			"jewelry",
+			"magic"
+		],
+		"slot": "accessory",
+		"atk": 5
+	},
+	{
+		"id": "prayer_beads",
+		"name": "Prayer Beads",
+		"description": "Worn smooth by a thousand prayers.",
+		"value": 30,
+		"tags": [
+			"jewelry",
+			"holy"
+		],
+		"slot": "accessory",
+		"magic": 3,
+		"requires": {
+			"FAI": 11
+		}
+	},
+	{
+		"id": "copper_ring",
+		"name": "Copper Ring",
+		"description": "Cheap, but it catches the light.",
+		"value": 6,
+		"tags": [
+			"jewelry"
+		],
+		"slot": "accessory"
+	},
+	{
+		"id": "holy_symbol",
+		"name": "Holy Symbol",
+		"description": "A worn sun-disc on a leather cord. +1 FAI checks.",
+		"value": 5,
+		"tags": [
+			"holy"
+		],
+		"slot": "trinket",
+		"magic": 4,
+		"check_bonus": {
+			"FAI": 1
+		}
+	},
+	{
+		"id": "spellbook",
+		"name": "Spellbook",
+		"description": "Dense notes in a cramped hand. +1 INT checks.",
+		"value": 15,
+		"tags": [
+			"magic"
+		],
+		"slot": "trinket",
+		"magic": 6,
+		"requires": {
+			"INT": 12
+		},
+		"check_bonus": {
+			"INT": 1
+		}
+	},
+	{
+		"id": "fairy_bell",
+		"name": "Fairy Bell",
+		"description": "A tiny silver bell that rings by itself. Advantage on WIS checks.",
+		"value": 50,
+		"tags": [
+			"magic"
+		],
+		"slot": "trinket",
+		"magic": 3,
+		"advantage": [
+			"WIS"
+		],
+		"passives": {
+			"status_resist": 0.05
+		}
+	},
+	{
+		"id": "lucky_foot",
+		"name": "Lucky Rabbit's Foot",
+		"description": "It didn't work out for the rabbit. +1 DEX checks.",
+		"value": 12,
+		"tags": [
+			"junk"
+		],
+		"slot": "trinket",
+		"check_bonus": {
+			"DEX": 1
+		},
+		"passives": {
+			"crit": 0.03
+		}
+	},
+	{
+		"id": "rope",
+		"name": "Rope",
+		"description": "Fifty feet of hemp rope.",
+		"value": 3,
+		"tags": [
+			"tool"
+		]
+	},
+	{
+		"id": "lockpicks",
+		"name": "Lockpicks",
+		"description": "A roll of thin steel picks. +1 DEX checks.",
+		"value": 8,
+		"tags": [
+			"tool"
+		],
+		"check_bonus": {
+			"DEX": 1
+		}
+	},
+	{
+		"id": "healing_potion",
+		"name": "Healing Potion",
+		"description": "Red, bitter, and very welcome.",
+		"value": 10,
+		"tags": [
+			"potion"
+		],
+		"consumable": true,
+		"use": {
+			"hp": "2d4*10+20"
+		}
+	},
+	{
+		"id": "greater_healing_potion",
+		"name": "Greater Healing Potion",
+		"description": "Glows faintly.",
+		"value": 30,
+		"tags": [
+			"potion",
+			"magic"
+		],
+		"consumable": true,
+		"use": {
+			"hp": "4d4*10+40"
+		}
+	},
+	{
+		"id": "goblin_brew",
+		"name": "Goblin Mushroom Brew",
+		"description": "Smells awful. Works anyway.",
+		"value": 4,
+		"tags": [
+			"potion"
+		],
+		"consumable": true,
+		"use": {
+			"hp": "1d6*10+10"
+		}
+	},
+	{
+		"id": "mana_draught",
+		"name": "Mana Draught",
+		"description": "Blue, fizzy, and faintly humming.",
+		"value": 12,
+		"tags": [
+			"potion",
+			"magic"
+		],
+		"consumable": true,
+		"use": {
+			"mana": "2d6+10"
+		}
+	},
+	{
+		"id": "wolf_pelt",
+		"name": "Wolf Pelt",
+		"description": "Thick grey fur. Tanners pay well.",
+		"value": 6,
+		"tags": [
+			"pelt"
+		]
+	},
+	{
+		"id": "spider_silk",
+		"name": "Spider Silk",
+		"description": "Strong as wire, light as air.",
+		"value": 12,
+		"tags": [
+			"silk",
+			"magic"
+		]
+	},
+	{
+		"id": "herbs",
+		"name": "Wild Herbs",
+		"description": "Medicinal leaves and roots.",
+		"value": 4,
+		"tags": [
+			"herb"
+		]
+	},
+	{
+		"id": "moonpetal",
+		"name": "Moonpetal",
+		"description": "A flower that only opens at night. Prized by alchemists.",
+		"value": 18,
+		"tags": [
+			"herb",
+			"magic"
+		]
+	},
+	{
+		"id": "copper_ore",
+		"name": "Copper Ore",
+		"description": "A lump of green-streaked rock.",
+		"value": 4,
+		"tags": [
+			"ore"
+		]
+	},
+	{
+		"id": "silver_ore",
+		"name": "Silver Ore",
+		"description": "Glittering veins in grey stone.",
+		"value": 12,
+		"tags": [
+			"ore"
+		]
+	},
+	{
+		"id": "gemstone",
+		"name": "Gemstone",
+		"description": "A rough red stone, uncut.",
+		"value": 30,
+		"tags": [
+			"gem"
+		]
+	},
+	{
+		"id": "old_coin",
+		"name": "Old Coin",
+		"description": "Stamped with a king nobody remembers.",
+		"value": 8,
+		"tags": [
+			"junk"
+		]
+	},
+	{
+		"id": "goblin_trinket",
+		"name": "Goblin Trinket",
+		"description": "Bones and beads on a string. Goblins love these.",
+		"value": 3,
+		"tags": [
+			"junk"
+		]
+	},
+	{
+		"id": "bone_relic",
+		"name": "Bone Relic",
+		"description": "A saint's knucklebone in a silver case. Temples pay well.",
+		"value": 25,
+		"tags": [
+			"holy"
+		]
+	},
+	{
+		"id": "venom_dagger",
+		"name": "Venom Dagger",
+		"description": "A dagger with a hollow, poison-filled blade.",
+		"value": 45,
+		"tags": [
+			"weapon"
+		],
+		"slot": "hand",
+		"power": 16,
+		"scaling": {
+			"DEX": 1.1
+		},
+		"requires": {
+			"DEX": 13
+		},
+		"passives": {
+			"crit": 0.06,
+			"on_hit": [
+				{
+					"status": "poison",
+					"level": 2,
+					"chance": 0.35
+				}
+			]
+		}
+	},
+	{
+		"id": "frost_brand",
+		"name": "Frost Brand",
+		"description": "A sword rimed with ice that never melts.",
+		"value": 120,
+		"tags": [
+			"weapon",
+			"magic"
+		],
+		"slot": "hand",
+		"power": 30,
+		"scaling": {
+			"STR": 1.1,
+			"INT": 0.3
+		},
+		"requires": {
+			"STR": 15
+		},
+		"passives": {
+			"element": "frost",
+			"counter": 1,
+			"on_hit": [
+				{
+					"status": "chill",
+					"level": 2,
+					"chance": 0.3
+				}
+			]
+		}
+	},
+	{
+		"id": "thunder_hammer",
+		"name": "Thunder Hammer",
+		"description": "Every blow rings like a storm.",
+		"value": 110,
+		"tags": [
+			"weapon",
+			"magic"
+		],
+		"slot": "hand",
+		"power": 30,
+		"scaling": {
+			"STR": 1.2
+		},
+		"requires": {
+			"STR": 16
+		},
+		"passives": {
+			"element": "lightning",
+			"on_hit": [
+				{
+					"status": "shock",
+					"level": 1,
+					"chance": 0.15
+				}
+			]
+		}
+	},
+	{
+		"id": "stormcaller_spear",
+		"name": "Stormcaller Spear",
+		"description": "Taken from the Tide Priestess. Sea creatures dread its crackle.",
+		"value": 160,
+		"tags": [
+			"weapon",
+			"magic"
+		],
+		"slot": "two_hands",
+		"power": 36,
+		"scaling": {
+			"STR": 0.7,
+			"DEX": 0.7
+		},
+		"requires": {
+			"STR": 13,
+			"DEX": 13
+		},
+		"passives": {
+			"element": "lightning",
+			"crit": 0.08,
+			"on_hit": [
+				{
+					"status": "shock",
+					"level": 1,
+					"chance": 0.2
+				}
+			]
+		}
+	},
+	{
+		"id": "ember_staff",
+		"name": "Ember Staff",
+		"description": "A staff crowned with a coal that never cools.",
+		"value": 70,
+		"tags": [
+			"weapon",
+			"magic"
+		],
+		"slot": "two_hands",
+		"power": 14,
+		"scaling": {
+			"STR": 0.4
+		},
+		"requires": {
+			"INT": 14
+		},
+		"magic": 12,
+		"passives": {
+			"element": "fire",
+			"on_hit": [
+				{
+					"status": "burn",
+					"level": 1,
+					"chance": 0.3
+				}
+			]
+		}
+	},
+	{
+		"id": "storm_staff",
+		"name": "Storm Staff",
+		"description": "Lightning crawls along its length.",
+		"value": 90,
+		"tags": [
+			"weapon",
+			"magic"
+		],
+		"slot": "two_hands",
+		"power": 14,
+		"scaling": {
+			"STR": 0.4
+		},
+		"requires": {
+			"INT": 16
+		},
+		"magic": 16,
+		"passives": {
+			"element": "lightning",
+			"on_hit": [
+				{
+					"status": "shock",
+					"level": 1,
+					"chance": 0.2
+				}
+			]
+		}
+	},
+	{
+		"id": "dragonbone_bow",
+		"name": "Dragonbone Bow",
+		"description": "Strung with drake sinew. Arrows fly true and burn.",
+		"value": 200,
+		"tags": [
+			"weapon",
+			"magic"
+		],
+		"slot": "two_hands",
+		"power": 42,
+		"scaling": {
+			"DEX": 1.4
+		},
+		"requires": {
+			"DEX": 20
+		},
+		"passives": {
+			"crit": 0.18,
+			"dodge": 0.08,
+			"element": "fire",
+			"on_hit": [
+				{
+					"status": "burn",
+					"level": 2,
+					"chance": 0.25
+				}
+			]
+		}
+	},
+	{
+		"id": "plate_armor",
+		"name": "Plate Armor",
+		"description": "Full plate. Shrugs off blades, smothers magic.",
+		"value": 220,
+		"tags": [
+			"armor"
+		],
+		"slot": "torso",
+		"def": 30,
+		"magic": -8,
+		"requires": {
+			"STR": 17
+		},
+		"passives": {
+			"resist": {
+				"physical": 0.2
+			}
+		}
+	},
+	{
+		"id": "dragonscale_mail",
+		"name": "Dragonscale Mail",
+		"description": "Scales from the Cinder Drake. Light, and nearly fireproof.",
+		"value": 300,
+		"tags": [
+			"armor",
+			"magic"
+		],
+		"slot": "torso",
+		"def": 26,
+		"passives": {
+			"resist": {
+				"fire": 0.5,
+				"physical": 0.1
+			},
+			"dodge": 0.03
+		}
+	},
+	{
+		"id": "tower_shield",
+		"name": "Tower Shield",
+		"description": "A wall you can carry.",
+		"value": 60,
+		"tags": [
+			"armor"
+		],
+		"slot": "hand",
+		"def": 16,
+		"requires": {
+			"STR": 14
+		},
+		"passives": {
+			"resist": {
+				"physical": 0.08
+			},
+			"counter": 1
+		}
+	},
+	{
+		"id": "ring_of_storms",
+		"name": "Ring of Storms",
+		"description": "Crackles when you make a fist.",
+		"value": 90,
+		"tags": [
+			"jewelry",
+			"magic"
+		],
+		"slot": "accessory",
+		"magic": 4,
+		"passives": {
+			"resist": {
+				"lightning": 0.25
+			}
+		}
+	},
+	{
+		"id": "amulet_of_warding",
+		"name": "Amulet of Warding",
+		"description": "Wards off curses and venoms.",
+		"value": 100,
+		"tags": [
+			"jewelry",
+			"magic"
+		],
+		"slot": "accessory",
+		"passives": {
+			"status_resist": 0.2,
+			"immune": [
+				"poison"
+			]
+		}
+	},
+	{
+		"id": "berserker_torc",
+		"name": "Berserker's Torc",
+		"description": "A heavy iron neck-ring. Hits harder, crits harder.",
+		"value": 110,
+		"tags": [
+			"jewelry"
+		],
+		"slot": "accessory",
+		"atk": 8,
+		"passives": {
+			"crit_mult": 0.3
+		}
+	},
+	{
+		"id": "antidote",
+		"name": "Antidote",
+		"description": "Bitter herbs in vinegar. Restores 30 HP.",
+		"value": 6,
+		"tags": [
+			"potion"
+		],
+		"consumable": true,
+		"use": {
+			"hp": 30
+		}
+	},
+	{
+		"id": "troll_tooth",
+		"name": "Troll Tooth",
+		"description": "Alchemists pay well for it.",
+		"value": 35,
+		"tags": [
+			"junk",
+			"herb"
+		]
+	},
+	{
+		"id": "pearl",
+		"name": "Black Pearl",
+		"description": "From the flooded temple's deeps.",
+		"value": 50,
+		"tags": [
+			"gem"
+		]
+	},
+	{
+		"id": "drake_scale",
+		"name": "Drake Scale",
+		"description": "Still warm.",
+		"value": 60,
+		"tags": [
+			"gem",
+			"magic"
+		]
+	}
+]

@@ -1,0 +1,507 @@
+[
+	{
+		"id": "town_millbrook",
+		"title": "Millbrook",
+		"text": "The market town of Millbrook bustles around its well. Merchants shout, a temple bell rings, and a notice board flutters by the gate.",
+		"location": "town",
+		"weight": 8,
+		"choices": [
+			{
+				"label": "Visit the market",
+				"outcome": {
+					"text": "You push into the crowd of stalls.",
+					"shop": "millbrook_market"
+				}
+			},
+			{
+				"label": "Rest at the Wheatsheaf Inn (5 gold)",
+				"requires": {
+					"gold": 5
+				},
+				"outcome": {
+					"text": "A hot bath, a hot meal, a soft bed.",
+					"effects": {
+						"gold": -5,
+						"full_heal": true,
+						"remove_traits": [
+							"injured_leg"
+						]
+					}
+				}
+			},
+			{
+				"label": "Read the notice board",
+				"requires": {
+					"no_flags": [
+						"bounty_accepted",
+						"bounty_done"
+					]
+				},
+				"outcome": {
+					"text": "\"WANTED: the bandit leader called Grin. 40 gold, dead or captured.\" You tear off the notice.",
+					"effects": {
+						"set_flags": [
+							"bounty_accepted"
+						]
+					}
+				}
+			},
+			{
+				"label": "Visit the Temple of the Dawn",
+				"outcome": {
+					"text": "Incense and quiet hymns. An acolyte shows you the relic shelves.",
+					"shop": "temple_relics"
+				}
+			},
+			{
+				"label": "Pray at the temple (10 gold offering)",
+				"requires": {
+					"gold": 10,
+					"no_traits": "blessed"
+				},
+				"outcome": {
+					"text": "Incense, chanting, and a priest's hand on your brow.",
+					"effects": {
+						"gold": -10,
+						"add_traits": [
+							"blessed"
+						],
+						"full_heal": true
+					}
+				}
+			},
+			{
+				"label": "Swap stories with the guard captain",
+				"requires": {
+					"stats": {
+						"CHA": 14
+					},
+					"no_flags": "captain_tip"
+				},
+				"outcome": {
+					"text": "The captain likes you, and slips you a tip about a reward for clearing the roads.",
+					"effects": {
+						"gold": 15,
+						"xp": 15,
+						"set_flags": [
+							"captain_tip"
+						]
+					}
+				}
+			},
+			{
+				"label": "Move on",
+				"outcome": {
+					"text": "You leave Millbrook behind."
+				}
+			}
+		],
+		"levels": [
+			1
+		]
+	},
+	{
+		"id": "bandit_hideout",
+		"title": "Grin's Hideout",
+		"text": "Following the bounty notice, you find a camp hidden in a ravine. Grin, the bandit leader, sharpens a blade by the fire. One guard dozes nearby.",
+		"location": "ruins",
+		"requires": {
+			"flags": "bounty_accepted"
+		},
+		"weight": 12,
+		"choices": [
+			{
+				"label": "Sneak up and strike first",
+				"check": {
+					"stat": "DEX",
+					"dc": 23
+				},
+				"success": {
+					"text": "You're on them before they wake.",
+					"combat": {
+						"enemies": [
+							"bandit_leader"
+						],
+						"victory": {
+							"text": "Grin falls. You take his ear as proof, and the bounty is yours.",
+							"effects": {
+								"gold": 40,
+								"xp": 30,
+								"clear_flags": [
+									"bounty_accepted"
+								],
+								"set_flags": [
+									"bounty_done"
+								]
+							}
+						},
+						"flee": {
+							"text": "You flee into the ravine."
+						},
+						"parley_dc": 28,
+						"parley": {
+							"text": "You convince Grin that the bounty hunters are coming for him next. He flees the region; you take his stash as proof.",
+							"effects": {
+								"gold": 40,
+								"xp": 30,
+								"clear_flags": [
+									"bounty_accepted"
+								],
+								"set_flags": [
+									"bounty_done"
+								]
+							}
+						}
+					}
+				},
+				"failure": {
+					"text": "A twig snaps. Both of them leap up.",
+					"combat": {
+						"enemies": [
+							"bandit_leader",
+							"bandit"
+						],
+						"victory": {
+							"text": "Grin falls. You take his ear as proof, and the bounty is yours.",
+							"effects": {
+								"gold": 40,
+								"xp": 30,
+								"clear_flags": [
+									"bounty_accepted"
+								],
+								"set_flags": [
+									"bounty_done"
+								]
+							}
+						},
+						"flee": {
+							"text": "You flee into the ravine."
+						},
+						"parley_dc": 28,
+						"parley": {
+							"text": "You convince Grin that the bounty hunters are coming for him next. He flees the region; you take his stash as proof.",
+							"effects": {
+								"gold": 40,
+								"xp": 30,
+								"clear_flags": [
+									"bounty_accepted"
+								],
+								"set_flags": [
+									"bounty_done"
+								]
+							}
+						}
+					}
+				}
+			},
+			{
+				"label": "Charge in",
+				"outcome": {
+					"text": "You draw steel and charge.",
+					"combat": {
+						"enemies": [
+							"bandit_leader",
+							"bandit"
+						],
+						"victory": {
+							"text": "Grin falls. You take his ear as proof, and the bounty is yours.",
+							"effects": {
+								"gold": 40,
+								"xp": 30,
+								"clear_flags": [
+									"bounty_accepted"
+								],
+								"set_flags": [
+									"bounty_done"
+								]
+							}
+						},
+						"flee": {
+							"text": "You flee into the ravine."
+						},
+						"parley_dc": 28,
+						"parley": {
+							"text": "You convince Grin that the bounty hunters are coming for him next. He flees the region; you take his stash as proof.",
+							"effects": {
+								"gold": 40,
+								"xp": 30,
+								"clear_flags": [
+									"bounty_accepted"
+								],
+								"set_flags": [
+									"bounty_done"
+								]
+							}
+						}
+					}
+				}
+			},
+			{
+				"label": "Not today",
+				"outcome": {
+					"text": "You back away quietly. The bounty can wait."
+				}
+			}
+		],
+		"levels": [
+			3,
+			12
+		]
+	},
+	{
+		"id": "dice_stranger",
+		"title": "A Game of Bones",
+		"text": "A smiling stranger at a crossroads shrine rattles a cup of dice. \"Fancy a wager? Five gold, double or nothing.\"",
+		"location": "forest_road",
+		"choices": [
+			{
+				"label": "Play (bet 5 gold)",
+				"requires": {
+					"gold": 5
+				},
+				"check": {
+					"stat": "WIS",
+					"dc": 21
+				},
+				"success": {
+					"text": "You spot his loaded die and insist on your own. You win!",
+					"effects": {
+						"gold": 5,
+						"xp": 5
+					}
+				},
+				"failure": {
+					"text": "Snake eyes. He pockets your coins with a wink.",
+					"effects": {
+						"gold": -5
+					}
+				}
+			},
+			{
+				"label": "Accuse him of cheating",
+				"check": {
+					"stat": "CHA",
+					"dc": 24
+				},
+				"success": {
+					"text": "He blushes, returns some \"winnings\" from earlier victims, and leaves.",
+					"effects": {
+						"gold": "2d6",
+						"xp": 10
+					}
+				},
+				"failure": {
+					"text": "\"How dare you!\" He storms off, and so does your good mood."
+				}
+			},
+			{
+				"label": "Decline",
+				"outcome": {
+					"text": "\"Your loss!\""
+				}
+			}
+		],
+		"levels": [
+			1
+		]
+	},
+	{
+		"id": "noble_carriage",
+		"title": "A Noble's Carriage",
+		"text": "A gilded carriage has lost a wheel. A bored noble in silk fans herself while her driver struggles.",
+		"location": "forest_road",
+		"choices": [
+			{
+				"label": "Introduce yourself with a flourish",
+				"requires": {
+					"stats": {
+						"CHA": 15
+					}
+				},
+				"outcome": {
+					"text": "She is charmed. \"Finally, someone interesting!\" She pays you for your company and gives you a token of favor.",
+					"effects": {
+						"gold": 25,
+						"add_items": [
+							"silver_charm"
+						],
+						"xp": 20
+					}
+				}
+			},
+			{
+				"label": "Help fix the wheel",
+				"check": {
+					"stat": "STR",
+					"dc": 23
+				},
+				"success": {
+					"text": "The wheel goes back on. The driver tips you.",
+					"effects": {
+						"gold": 8,
+						"xp": 10
+					}
+				},
+				"failure": {
+					"text": "The wheel falls on your foot.",
+					"effects": {
+						"hp": "-1d4*10"
+					}
+				}
+			},
+			{
+				"label": "Bow and move on",
+				"outcome": {
+					"text": "The noble doesn't notice you."
+				}
+			}
+		],
+		"levels": [
+			2,
+			14
+		]
+	},
+	{
+		"id": "border_guards",
+		"title": "Border Guards",
+		"text": "Two bored guards block the bridge. \"Toll's ten gold. Or turn around.\"",
+		"location": "river",
+		"choices": [
+			{
+				"label": "Pay 10 gold",
+				"requires": {
+					"gold": 10
+				},
+				"outcome": {
+					"text": "They wave you through.",
+					"effects": {
+						"gold": -10
+					}
+				}
+			},
+			{
+				"label": "Chat about the weather until they forget the toll",
+				"requires": {
+					"stats": {
+						"CHA": 13
+					}
+				},
+				"outcome": {
+					"text": "Twenty minutes of small talk later, they wave you through for free.",
+					"effects": {
+						"xp": 10
+					}
+				}
+			},
+			{
+				"label": "Slip past while they argue",
+				"check": {
+					"stat": "DEX",
+					"dc": 24
+				},
+				"success": {
+					"text": "Nobody notices you.",
+					"effects": {
+						"xp": 10
+					}
+				},
+				"failure": {
+					"text": "\"Oi!\" They fine you on the spot.",
+					"effects": {
+						"gold": -10
+					}
+				}
+			},
+			{
+				"label": "Find another crossing",
+				"outcome": {
+					"text": "A long detour through the marsh.",
+					"effects": {
+						"hp": "-1d4*10"
+					}
+				}
+			}
+		],
+		"levels": [
+			2,
+			12
+		]
+	},
+	{
+		"id": "rival_adventurer",
+		"title": "A Rival Appears",
+		"text": "A burly adventurer blocks the road. \"Brannoc the Bold! You're on MY road. Prove you're worth it or turn back!\"",
+		"location": "forest_road",
+		"choices": [
+			{
+				"label": "Out-boast him",
+				"check": {
+					"stat": "CHA",
+					"dc": 23
+				},
+				"success": {
+					"text": "Your tale is so outrageous he roars with laughter and buys you a drink.",
+					"effects": {
+						"xp": 30,
+						"gold": 5
+					}
+				},
+				"failure": {
+					"text": "He's unimpressed. \"Then we fight!\"",
+					"combat": {
+						"enemies": [
+							"rival"
+						],
+						"victory": {
+							"text": "Brannoc yields, grinning. \"Next time, friend!\""
+						},
+						"flee": {
+							"text": "You run. Brannoc's laughter follows you."
+						},
+						"parley": {
+							"text": "You talk him into a handshake instead.",
+							"effects": {
+								"xp": 15
+							}
+						},
+						"parley_dc": 22
+					}
+				}
+			},
+			{
+				"label": "Fight him",
+				"outcome": {
+					"text": "He grins and draws an axe.",
+					"combat": {
+						"enemies": [
+							"rival"
+						],
+						"victory": {
+							"text": "Brannoc yields, grinning. \"Next time, friend!\""
+						},
+						"flee": {
+							"text": "You run. Brannoc's laughter follows you."
+						},
+						"parley": {
+							"text": "You talk him into a handshake instead.",
+							"effects": {
+								"xp": 15
+							}
+						},
+						"parley_dc": 22
+					}
+				}
+			},
+			{
+				"label": "Go around",
+				"outcome": {
+					"text": "\"Coward!\" he shouts, delighted."
+				}
+			}
+		],
+		"levels": [
+			2,
+			10
+		]
+	}
+]
